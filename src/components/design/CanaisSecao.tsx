@@ -44,10 +44,11 @@ export function CanaisSecao() {
           />
         </Reveal>
 
-        {/* Celular: o banner vai de ponta a ponta (-mx-5 desfaz o .wrap) e
-            sem raio; a legenda volta para dentro com px-5. */}
+        {/* Celular: o banner (6:1) ficaria muito baixo, então o quadro é 3,7:1
+            e o object-cover corta só as laterais (o conteúdo está no centro).
+            No desktop (md) ele volta a aparecer inteiro. */}
         <Reveal delay={1}>
-          <figure className="-mx-5 mt-(--dz-grade-banner) md:mx-0">
+          <figure className="mt-(--dz-grade-banner)">
             <img
               src={bannerCanal.src}
               alt={bannerCanal.alt}
@@ -55,9 +56,9 @@ export function CanaisSecao() {
               // antes de a imagem chegar (a página não "pula")
               width={bannerCanal.largura}
               height={bannerCanal.altura}
-              className="block h-auto w-full md:rounded-[14px]"
+              className="block aspect-[37/10] h-auto w-full rounded-[14px] object-cover md:aspect-auto"
             />
-            <figcaption className={`${legendaClass} px-5 md:px-0`}>Banner do canal · Byte Papo</figcaption>
+            <figcaption className={legendaClass}>Banner do canal · Byte Papo</figcaption>
           </figure>
         </Reveal>
       </div>

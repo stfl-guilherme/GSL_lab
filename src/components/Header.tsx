@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 const links = [
   { id: 'sobre', label: 'Sobre' },
-  { id: 'trabalhos', label: 'O que eu faço' },
+  { id: 'portfolio', label: 'Portfólio' },
   { id: 'contato', label: 'Contato' },
 ]
 

@@ -31,9 +31,10 @@ export function ContactCard({ contact, espacoso = false }: { contact: ContactLin
           className="order-3 ml-auto text-mute transition-transform duration-300 group-hover:translate-x-[3px] group-hover:-translate-y-[3px] group-hover:text-brand md:order-none md:ml-0"
         />
       </span>
-      <span className="order-2 md:order-none">
+      {/* min-w-0 + wrap-anywhere: um e-mail longo quebra de linha em vez de vazar do card */}
+      <span className="order-2 min-w-0 md:order-none">
         <span className="block text-[18px] font-extrabold">{contact.label}</span>
-        <span className="mt-1.5 block text-[14px] text-mute">{contact.value}</span>
+        <span className="mt-1.5 block text-[14px] wrap-anywhere text-mute">{contact.value}</span>
       </span>
     </a>
   )

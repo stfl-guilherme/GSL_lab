@@ -399,6 +399,11 @@
   .folder-toggle { position: absolute; inset: 0; z-index: 4; cursor: pointer; border-radius: 16px; }
   .folder-toggle:focus-visible { outline-offset: 6px; }
 
+  /* seta do "Expandir": desliza com o mouse (ou o foco) no botão da pasta.
+     O "~" pega o vidro, que é um irmão que vem depois do botão. */
+  .folder-seta { display: inline-block; transition: transform .25s ease; }
+  .folder.is-open .folder-toggle:is(:hover, :focus-visible) ~ .folder-front .folder-seta { transform: translateX(4px); }
+
   /* arquivos dentro da pasta */
   /* A camada ocupa a pasta toda, mas NUNCA recebe clique: se recebesse,
      com a pasta aberta ela cobriria o botão (z-index 5 > 4) e o segundo

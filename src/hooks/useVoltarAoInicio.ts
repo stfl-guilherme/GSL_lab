@@ -7,5 +7,5 @@ import { useNavigate } from 'react-router'
 // dentro de componentes/hooks.
 export function useVoltarAoInicio() {
   const navigate = useNavigate()
-  return () => navigate('/', { state: { scrollTo: 'trabalhos' } })
+  return () => navigate('/', { state: { scrollTo: 'portfolio' } })
 }

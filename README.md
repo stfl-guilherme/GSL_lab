@@ -27,7 +27,7 @@ src/
 ├── components/
 │   ├── Header.tsx
 │   ├── Hero.tsx          rabisco em fade → GSL + LAB → frase
-│   ├── About.tsx         + AboutPhoto.tsx (lugar da foto)
+│   ├── About.tsx         + AboutPhoto.tsx (foto)
 │   ├── Work.tsx          seção das pastas; guarda qual pasta está aberta
 │   ├── Folder.tsx        uma pasta de vidro (hover, abrir, leque)
 │   ├── FolderBack.tsx    arte do fundo de cada pasta
@@ -59,8 +59,6 @@ docs/design/              arquivos do design (fonte da verdade)
 - **video-4.jpg:** falta a capa do 4º vídeo (`src/assets/`); até lá aparece uma capa provisória.
 - **Links dos vídeos:** preencha `url` em cada vídeo (`data/portfolio.ts`). Com link, o play do visualizador abre o vídeo.
 - **Visualizações × capas:** confirme qual número vai com qual vídeo.
-- **Contato:** troque os `[...]` em `config/contact.ts` pelos dados reais.
-- **Foto do Sobre:** instruções em `AboutPhoto.tsx`.
 - **Deploy:** GitHub Pages com GitHub Actions (ainda não configurado).
 
 Lista completa, com as revisões de responsividade, acessibilidade e reduced-motion: [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md).

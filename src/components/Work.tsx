@@ -3,13 +3,12 @@ import { useNavigate } from 'react-router'
 import { folders, type FolderId, type PortfolioItem } from '@/data/portfolio'
 import { useInView } from '@/hooks/useInView'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
-import { Eyebrow } from './Eyebrow'
 import { Folder } from './Folder'
 import { Icon } from './Icon'
 import { Lightbox } from './Lightbox'
 import { Reveal } from './Reveal'
 
-// "O que eu faço". Este componente é o DONO do estado:
+// "Portfólio". Este componente é o DONO do estado:
 //   openId   → qual pasta está aberta (só uma por vez)
 //   viewing  → qual arquivo está no visualizador
 // As pastas só recebem o estado por props e avisam quando são clicadas.
@@ -85,15 +84,12 @@ export function Work() {
   }, [openId, viewing])
 
   return (
-    <section id="trabalhos" aria-labelledby="trabalhos-titulo" className="pt-10 pb-24 md:pb-40">
+    <section id="portfolio" aria-labelledby="portfolio-titulo" className="pt-10 pb-24 md:pb-40">
       <div className="wrap">
         <Reveal className="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between md:gap-8">
-          <div>
-            <Eyebrow>O que eu faço</Eyebrow>
-            <h2 id="trabalhos-titulo" className="text-title">
-              Abra uma pasta.
-            </h2>
-          </div>
+          <h2 id="portfolio-titulo" className="text-title">
+            Portfólio
+          </h2>
           <p className="flex items-center gap-2.5 text-[15px] text-mute">
             <Icon name="hand" size={18} />
             {canHover ? 'Clique numa pasta para abrir.' : 'Toque numa pasta para abrir.'}

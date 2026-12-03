@@ -1,4 +1,4 @@
-// Seus canais de contato. Troque os valores entre colchetes pelos reais.
+// Seus canais de contato.
 //   label → nome do canal
 //   value → texto que aparece embaixo do nome
 //   href  → para onde o clique leva
@@ -12,11 +12,9 @@ export interface ContactLink {
 }
 
 export const contacts: ContactLink[] = [
-  // TODO: trocar [seu-perfil]
-  { label: 'LinkedIn', value: '/in/[seu-perfil]', href: 'https://www.linkedin.com/in/[seu-perfil]', icon: 'linkedin' },
-  // TODO: trocar [seu-email]
-  { label: 'Gmail', value: '[seu-email]@gmail.com', href: 'mailto:[seu-email]@gmail.com', icon: 'mail' },
-  // TODO: trocar pelo número. No href vão só dígitos: 55 + DDD + número
-  { label: 'WhatsApp', value: '(55) [seu número]', href: 'https://wa.me/55[DDD-e-número]', icon: 'whatsapp' },
+  { label: 'LinkedIn', value: '/in/stfl-guilherme', href: 'https://www.linkedin.com/in/stfl-guilherme/', icon: 'linkedin' },
+  { label: 'Gmail', value: 'guilherme.gsllab@gmail.com', href: 'mailto:guilherme.gsllab@gmail.com', icon: 'mail' },
+  // No href vão só dígitos: 55 (Brasil) + 55 (DDD) + número
+  { label: 'WhatsApp', value: '(55) 99643-0792', href: 'https://wa.me/5555996430792', icon: 'whatsapp' },
   { label: 'Instagram', value: '@gsl_lab', href: 'https://www.instagram.com/gsl_lab/', icon: 'instagram' },
 ]

@@ -7,10 +7,11 @@ import { FolderCard } from './FolderCard'
 // Pastas que têm página própria: aberta, o segundo clique navega (ver Work.tsx).
 // Partial<Record<...>>: um objeto cujas chaves são FolderId, mas nem todas
 // precisam existir (hoje todas têm; uma pasta nova pode não ter).
-const PAGINAS: Partial<Record<FolderId, { label: string; chamada: string }>> = {
-  video: { label: 'Abrir página de Edição de vídeo', chamada: 'Ver todos os vídeos →' },
-  sistemas: { label: 'Abrir página de Sistemas', chamada: 'Ver todos os sistemas →' },
-  design: { label: 'Abrir página de Design', chamada: 'Ver todas as artes →' },
+// label é o que o leitor de tela anuncia; na tela, todas mostram "Expandir".
+const PAGINAS: Partial<Record<FolderId, { label: string }>> = {
+  video: { label: 'Abrir página de Edição de vídeo' },
+  sistemas: { label: 'Abrir página de Sistemas' },
+  design: { label: 'Abrir página de Design' },
 }
 
 interface FolderProps {
@@ -174,11 +175,11 @@ export function Folder({ ref, folder, index, isOpen, assembled, canHover, onActi
             {pagina && (
               <span
                 className={cn(
-                  'absolute inset-0 font-medium whitespace-nowrap text-[#C1290A] transition-opacity duration-300',
+                  'absolute inset-0 font-extrabold whitespace-nowrap text-brand transition-opacity duration-300',
                   !leadsToPage && 'opacity-0',
                 )}
               >
-                {pagina.chamada}
+                Expandir <span className="folder-seta">→</span>
               </span>
             )}
           </span>

@@ -9,8 +9,8 @@ No código, as pendências de conteúdo também estão marcadas com `TODO`.
 - [ ] **Nome do 4º vídeo:** está como `[Nome do vídeo 4]` em `src/data/portfolio.ts`.
 - [ ] **Links dos vídeos:** preencher `url` de cada vídeo em `src/data/portfolio.ts`. Com link, o play do visualizador abre o vídeo em nova aba.
 - [ ] **Visualizações × capas:** confirmar qual número (16 mil, 9,9 mil, 7,9 mil, 5,2 mil) vai com qual vídeo.
-- [ ] **Contatos reais:** trocar os `[...]` de LinkedIn, Gmail e WhatsApp em `src/config/contact.ts`. O Instagram já está como `@gsl_lab`.
-- [ ] **Foto do Sobre:** proporção 4:5; instruções em `src/components/AboutPhoto.tsx`.
+- [x] **Contatos reais:** LinkedIn, Gmail, WhatsApp e Instagram preenchidos em `src/config/contact.ts`.
+- [x] **Foto do Sobre:** `src/assets/foto-guilherme.jpg`, usada em `src/components/AboutPhoto.tsx`.
 - [x] **Print do site:** o "Este portfólio" da pasta Sistemas usa o print real (`public/sistemas/gsl-lab-inicio.png`). O `SiteMockup.tsx` e o tipo `site` ficaram sem uso e podem ser apagados.
 
 - [ ] **Sistema 3:** textos (`[...]`), links e prints em `src/data/sistemas.ts` (hoje são `.svg` provisórios). O 2º sistema é o próprio GSL Lab: revisar os textos dele. O JáNaCaixa ainda tem `[Função 2]`, `[Função 3]`, a revisão do "problema" e o link da demo.

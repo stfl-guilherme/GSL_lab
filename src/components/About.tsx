@@ -3,8 +3,8 @@ import { Eyebrow } from './Eyebrow'
 import { Reveal } from './Reveal'
 
 const facts = [
-  { label: 'Base', value: 'Júlio de Castilhos/RS' },
-  { label: 'Estudo', value: 'Sistemas de Informação' },
+  { label: 'Base', value: 'Recanto Maestro/RS' },
+  { label: 'Estudo', value: 'Sistemas de Informação · AMF' },
   { label: 'Faço', value: 'Sistemas, design e vídeo' },
 ]
 
@@ -23,12 +23,13 @@ export function About() {
             Oi, eu sou o Guilherme.
           </h2>
           <p className="mt-7 max-w-[580px] text-[17px] leading-[1.6] md:text-[20px]">
-            Estudo Sistemas de Informação e trabalho em três frentes que se completam:
-            desenvolvimento, design e edição de vídeo.
+            Sou desenvolvedor, designer e editor de vídeo. Estudo Sistemas de Informação na AMF,
+            onde também trabalho desenvolvendo sistemas, e dou aulas para crianças no Projeto
+            Jovem e Tecnologia.
           </p>
           <p className="mt-4 max-w-[580px] text-[17px] leading-[1.6] md:text-[20px]">
-            Nasci em Pinhal Grande e cresci em Júlio de Castilhos, no interior do Rio Grande do Sul.
-            A GSL Lab é onde eu junto tudo isso.
+            A GSL Lab é onde essas três frentes viram uma só: sites, artes e vídeos feitos pela
+            mesma pessoa, do código ao corte final.
           </p>
 
           <dl className="mt-9 grid md:mt-13 md:grid-cols-3 md:gap-6">
