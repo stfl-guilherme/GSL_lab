@@ -126,7 +126,7 @@ const artes = {
 // digitação) é apontado na hora, em vez de virar "undefined" na tela.
 
 // Uma Arte no formato que o visualizador (Lightbox) recebe: o mesmo das
-// pastas da home. Usado pelo Carrossel e pelas artes do hero.
+// pastas da home. Usado pelas artes do hero.
 export const itemDoVisualizador = (id: string, arte: Arte): ImageItem => ({
   id,
   kind: 'image',
@@ -223,8 +223,42 @@ function peDaArte(a: ArteHero) {
 export const PE_ARTES_DESKTOP = Math.max(...artesHero.map(peDaArte)) / BASE_DESKTOP.altura
 
 // ---------- Seção Carrossel "3 segundos" ----------
-// A ordem é a ordem dos slides no post.
-export const slidesCarrossel: Arte[] = [artes.carrossel1, artes.carrossel2, artes.carrossel3, artes.carrossel4]
+export interface SlideCarrossel {
+  src: string
+  alt: string       // o texto da arte, para o leitor de tela
+  funcao: string    // legenda "funcao"
+  descricao: string // legenda "funcao"
+}
+
+// A ordem é a ordem dos slides no post. Só o src vem de "artes": os alts
+// de lá começam com "Slide 1…" e repetiriam o que o carrossel já anuncia.
+// TODO: revisar as descrições curtas antes de publicar.
+export const slidesFoco: SlideCarrossel[] = [
+  {
+    src: artes.carrossel1.src,
+    funcao: 'Capa',
+    descricao: 'O gancho dos 3 segundos',
+    alt: '"3 segundos" — é o tempo que você tem antes do algoritmo te esquecer. O seu conteúdo não é o problema.',
+  },
+  {
+    src: artes.carrossel2.src,
+    funcao: 'Problema',
+    descricao: 'A dor de quem grava',
+    alt: 'Você domina o seu mercado, separa o seu tempo, liga a câmera e dá o seu melhor. E mesmo assim, o público sai antes dos primeiros segundos.',
+  },
+  {
+    src: artes.carrossel3.src,
+    funcao: 'Virada',
+    descricao: 'O culpado é o corte',
+    alt: 'Ninguém sai no meio de uma fala boa. Saem no meio de um corte ruim.',
+  },
+  {
+    src: artes.carrossel4.src,
+    funcao: 'Fechamento',
+    descricao: 'Chamada para o direct',
+    alt: 'Gravar é a sua parte. Fazer o público ficar é a minha. Direct aberto.',
+  },
+]
 
 // ---------- Seção Canais de cortes ----------
 export interface Canal {

@@ -179,6 +179,9 @@
   50%      { rotate: calc(1deg * var(--amp)) }
 }
 
+/* carrossel "3 segundos": entrada da legenda */
+@keyframes foco-legenda { from { opacity: 0; translate: 0 60% } to { opacity: 1; translate: 0 0 } }
+
 @layer components {
   /* largura máxima e margens laterais da página */
   .wrap {
@@ -292,7 +295,6 @@
     --hero-h: max(560px, min(844px, 100svh));
 
     /* entre blocos */
-    --dz-carrossel-topo: 140px; /* hero → Carrossel */
     --dz-secao-topo: 80px;      /* seção → seção = base + topo = 160px */
     --dz-secao-base: 80px;
     /* Minissérie → Contato: o Contato (compartilhado) já tem 128px no topo
@@ -311,7 +313,6 @@
 
     @variant md {
       --hero-h: max(640px, min(1440px, 100svh));
-      --dz-carrossel-topo: 200px;
       --dz-secao-topo: 120px;   /* 160 + 120 = 280px */
       --dz-secao-base: 160px;
       --dz-minisserie-base: 120px; /* 120 + 160 = 280px */
@@ -319,19 +320,36 @@
     }
   }
 
-  /* Degradê do Carrossel no DESKTOP. Em vez de ficar acima da seção (como
-     no celular, com o ::before), ele fica DENTRO do padding de cima dela:
-     a seção é transparente até --dz-degrade-inicio e vai a branco até o
-     começo do conteúdo (--dz-carrossel-topo, onde está o eyebrow).
+  /* Degradê do Carrossel no DESKTOP. Vai no espaçador ACIMA do carrossel
+     (no celular quem faz isso é o ::before da seção): de transparente a
+     branco, terminando onde o palco começa, então não tinge as artes.
      --dz-pe-artes vem do React (PE_ARTES_DESKTOP − 1): quanto o pé da
-     arte mais baixa passa do fim do hero, em fração da altura do hero.
-     O degradê começa 24px abaixo desse pé, então com a página no topo
-     nenhuma arte toca nele; ele só age nas artes que caem.             */
+     arte mais baixa do hero passa do fim dele, em fração da altura do
+     hero. O degradê começa 24px abaixo desse pé, então com a página no
+     topo nenhuma arte toca nele; ele só age nas artes que caem.        */
   @variant md {
     .carrossel-degrade {
       --dz-degrade-inicio: max(0px, calc(var(--hero-h) * var(--dz-pe-artes) + 24px));
-      background-image: linear-gradient(to bottom, transparent var(--dz-degrade-inicio), #fff var(--dz-carrossel-topo));
+      background-image: linear-gradient(to bottom, transparent var(--dz-degrade-inicio), #fff 100%);
     }
+  }
+
+  /* ---------- Carrossel "3 segundos" (CarrosselFoco) ---------- */
+  /* a legenda nova sobe e aparece; "reduzir animações" desliga pela regra
+     do fim do arquivo */
+  .foco-legenda { animation: foco-legenda .55s cubic-bezier(.2, .8, .2, 1) both; }
+
+  /* foco do teclado: o contorno vai na ARTE em foco, não no palco inteiro.
+     :has() cobre o caso de o foco estar num botão de arte dentro dele. */
+  .foco-palco:focus-visible { outline: none; }
+  .foco-palco:focus-visible::after,
+  .foco-palco:has(:focus-visible)::after {
+    content: "";
+    position: absolute; top: 0; bottom: 0; left: var(--foco-x); width: var(--foco-w);
+    z-index: 200; pointer-events: none;
+    border-radius: 16px;
+    outline: 2px solid var(--color-brand);
+    outline-offset: 8px;
   }
 
   /* ---------- Revelar ao rolar (componente <Reveal>) ---------- */

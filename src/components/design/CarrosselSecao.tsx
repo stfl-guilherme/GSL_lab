@@ -1,67 +1,30 @@
-import { useState, type CSSProperties } from 'react'
-import { Lightbox } from '@/components/Lightbox'
-import { Reveal } from '@/components/Reveal'
-import { itemDoVisualizador, PE_ARTES_DESKTOP, slidesCarrossel } from '@/data/design'
-import type { ImageItem } from '@/data/portfolio'
-import { Faixa } from './Faixa'
-import { TituloSecao } from './TituloSecao'
+import type { CSSProperties } from 'react'
+import { PE_ARTES_DESKTOP, slidesFoco } from '@/data/design'
+import { CarrosselFoco } from './CarrosselFoco'
 
 export const ID_CARROSSEL = 'carrossel'
 
-// O Lightbox (o mesmo visualizador da home) recebe um item no formato das
-// pastas. Montamos esses itens UMA vez, fora do componente.
-const itens: ImageItem[] = slidesCarrossel.map((slide, i) => itemDoVisualizador(`slide-${i + 1}`, slide))
-
+// A seção "3 segundos": ocupa uma tela inteira, sem título visível.
 export function CarrosselSecao() {
-  // Qual slide está aberto no visualizador (null = nenhum).
-  const [aberto, setAberto] = useState<ImageItem | null>(null)
-
   return (
     <section
       id={ID_CARROSSEL}
-      aria-labelledby="carrossel-titulo"
-      // CELULAR — before: degradê de 200px LOGO ACIMA da seção (bottom-full),
-      // de transparente a branco. Ele está no z-[4] da seção, acima das artes
-      // que caem, então elas vão sumindo antes de chegar à borda branca, em
-      // vez de serem cortadas numa linha reta. Um pseudo-elemento não entra
-      // no leitor de tela nem recebe clique (pointer-events-none).
-      // DESKTOP — sem o before e sem o fundo branco liso: o degradê fica
-      // dentro do padding de cima (.carrossel-degrade, no index.css), abaixo
-      // do pé das artes paradas.
-      className="carrossel-degrade relative z-[4] bg-white pt-(--dz-carrossel-topo) pb-(--dz-secao-base) before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-[200px] before:bg-linear-to-b before:from-white/0 before:to-white md:bg-transparent md:before:hidden"
+      aria-label="Carrossel 3 segundos"
+      // flex-col + os dois espaçadores flex-1 centralizam o carrossel.
+      // overflow-x-clip: corta as artes nas laterais sem criar rolagem e
+      // deixa o ::before (que fica acima da seção) aparecer.
+      // CELULAR — pb de 72px: espaço da barra inferior. O before é o degradê
+      // de 200px LOGO ACIMA da seção, onde as artes que caem vão sumindo.
+      // DESKTOP — a seção é transparente; o degradê é o espaçador de cima.
+      className="relative z-[4] flex min-h-svh flex-col overflow-x-clip bg-white pb-[72px] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-[200px] before:bg-linear-to-b before:from-white/0 before:to-white md:bg-transparent md:pb-0 md:before:hidden"
       style={{ '--dz-pe-artes': PE_ARTES_DESKTOP - 1 } as CSSProperties}
     >
-      <div className="wrap">
-        <Reveal>
-          <TituloSecao
-            id="carrossel-titulo"
-            eyebrow="Carrossel"
-            titulo="3 segundos."
-            lead={`Carrossel para Instagram · ${slidesCarrossel.length} slides`}
-          />
-        </Reveal>
-
-        <Reveal delay={1} className="mt-(--dz-lead-conteudo)">
-          <Faixa
-            className="md:grid-cols-4 md:gap-6"
-            rotuloBolinha={(i) => `Ir para o slide ${i + 1}`}
-            itens={itens.map((item, i) => (
-              <button
-                type="button"
-                // O nome do botão é a AÇÃO. O texto do slide (alt) é lido
-                // dentro do visualizador, que mostra a mesma imagem grande.
-                aria-label={`Ver slide ${i + 1} em tamanho grande`}
-                onClick={() => setAberto(item)}
-                className="block aspect-[3/4] w-full cursor-zoom-in overflow-hidden rounded-[14px] bg-creme shadow-[0_2px_10px_rgb(43_43_46/.05)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_12px_26px_rgb(43_43_46/.10)] focus-visible:-translate-y-1 focus-visible:shadow-[0_12px_26px_rgb(43_43_46/.10)] focus-visible:outline-offset-4"
-              >
-                <img src={item.image} alt="" className="size-full object-cover" />
-              </button>
-            ))}
-          />
-        </Reveal>
+      {/* termina em branco exatamente onde o palco começa */}
+      <div aria-hidden="true" className="carrossel-degrade flex-1" />
+      <div className="bg-white">
+        <CarrosselFoco slides={slidesFoco} />
       </div>
-
-      {aberto && <Lightbox item={aberto} onClose={() => setAberto(null)} />}
+      <div className="flex-1 bg-white" />
     </section>
   )
 }

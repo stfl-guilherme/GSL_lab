@@ -125,12 +125,24 @@ Tudo parado no estado final: artes no lugar, sem entrada, sem sway, sem balanço
 - `lead`: 18px (celular 16px), `line-height 1.55`, cor `--mute`, `max-width 560px`, `margin-top 16px`.
 
 ## 3. Carrossel "3 segundos"
-- Eyebrow "Carrossel" · h2 "3 segundos." · lead "Carrossel para Instagram · 4 slides".
-- Desktop: grade de 4 colunas, `gap 24px`, `margin-top 48px`.
-- Cada slide é um `<button>` (aria-label "Ver slide N em tamanho grande"): proporção 3:4, `border-radius 14px`, fundo `#F1EEEA`, sombra `0 2px 10px rgba(43,43,46,.05)`, `cursor: zoom-in`.
-- Hover/foco: sobe 4px + sombra `0 12px 26px rgba(43,43,46,.10)`, 0.3s. Foco com contorno vermelho de 2px, offset 4px.
-- **Celular**: faixa com rolagem horizontal e `scroll-snap-type: x mandatory`. Cada item com 238px (aparece 1 slide e meio), `gap 12px`, a faixa encosta nas bordas da tela (`margin 0 -20px`, `padding 0 20px`) e a barra de rolagem fica oculta. Embaixo, 4 bolinhas: botões de 36×44px com uma bolinha de 8px cinza dentro; a ativa vira uma pílula de 20px vermelha. Slide ativo = `round(scrollLeft / (largura do item + 12))`. Tocar numa bolinha rola até o slide.
-- O que o clique no slide abre está **pendente** (veja Pendências).
+
+Carrossel em foco, com loop, ocupando uma tela inteira. Substituiu a grade de 4 slides com zoom ao clicar. Especificação completa: `docs/referencia-design-carrossel-foco.md`.
+
+- **Sem título visível** (sem eyebrow, h2 ou lead). A `<section>` tem `aria-label="Carrossel 3 segundos"` e mantém o id `carrossel`, usado pela barra do celular.
+- Desktop: fileira, com a arte em foco presa à esquerda. Celular (até 760px): pilha, com a arte no centro.
+- Setas, teclado (← → Home End), arrasto e clique numa arte desfocada. Sem autoplay e sem lightbox.
+- Legenda: prop `legenda="funcao"` (padrão) ou `"contador"` do `CarrosselFoco`.
+
+**Onde está no código** (`src/components/design/`): `CarrosselSecao.tsx` (seção e degradê), `CarrosselFoco.tsx` (palco), `ControlesFoco.tsx` (legenda, setas, barra), `foco.ts` (contas), `useMovimento.ts`, `useArrasto.ts`, `useGeometria.ts`. Textos em `slidesFoco` (`src/data/design.ts`).
+
+**Diferenças em relação à especificação do carrossel** (decididas na implementação):
+
+- Na fileira, as 4 artes são desenhadas **duas vezes** (8 itens, `L = 3.5`), para a troca de lado acontecer fora da tela. As cópias 5 a 8 têm `aria-hidden`; contador, barra, legenda e leitor de tela continuam em 4. No celular são 4 itens com `L = 2`. Limite: acima de uns 2250px de largura a troca volta a aparecer.
+- O degradê onde as artes do hero somem continua: no celular, 200px acima da seção; no desktop, no espaço acima do palco (o fundo atrás das artes do carrossel é branco).
+- A seção usa `overflow-x: clip` (e não `hidden`), para não apagar o degradê do celular.
+- Os textos alternativos do carrossel são os da especificação; os do hero não mudaram.
+
+**Pendências:** revisar as descrições curtas; a legenda `"funcao"` é cortada quando a arte fica estreita (janela com menos de ~750px de altura no desktop, ou celular de 320px); o degradê do desktop ficou curto (74px em telas de até 900px de altura).
 
 ## 4. Canais de cortes
 - Eyebrow "Canais de cortes" · h2 "Uma série, três canais." · lead "Identidade de lançamento para canais de cortes de podcast no YouTube."
