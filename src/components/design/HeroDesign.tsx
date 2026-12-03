@@ -20,6 +20,9 @@ const ROLAGEM_PAUSA_SWAY = 4
 // chegar embaixo (com 100%, como no protótipo, caíam rápido demais).
 const RITMO_QUEDA = 0.6
 
+// Onde a queda para: aqui a opacidade já chegou a 0 (120 + 360, abaixo).
+const FIM_QUEDA = 480
+
 // Limita um número entre 0 e 1.
 const limitar = (n: number) => Math.min(Math.max(n, 0), 1)
 
@@ -30,7 +33,10 @@ function aplicarQueda(s: number, artes: ArteHero[], els: (HTMLDivElement | null)
   // referência, com q no lugar de s. Em px reais de rolagem:
   //   giro completo aos 833px (500 / 0,6)
   //   opacidade some entre 200px e 800px (120 / 0,6 e 480 / 0,6)
-  const q = s * RITMO_QUEDA
+  // O teto é obrigatório: um elemento deslocado com transform ainda aumenta
+  // a área rolável. Sem ele, a arte (mesmo invisível) descia, a página
+  // crescia, dava para rolar mais, ela descia mais… sem fim.
+  const q = Math.min(s * RITMO_QUEDA, FIM_QUEDA)
   const p = limitar(q / 500) // 0 → 1: quanto já girou
   const opacidade = 1 - limitar((q - 120) / 360)
 
