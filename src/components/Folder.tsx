@@ -6,10 +6,11 @@ import { FolderCard } from './FolderCard'
 
 // Pastas que têm página própria: aberta, o segundo clique navega (ver Work.tsx).
 // Partial<Record<...>>: um objeto cujas chaves são FolderId, mas nem todas
-// precisam existir (Design não tem página).
+// precisam existir (hoje todas têm; uma pasta nova pode não ter).
 const PAGINAS: Partial<Record<FolderId, { label: string; chamada: string }>> = {
   video: { label: 'Abrir página de Edição de vídeo', chamada: 'Ver todos os vídeos →' },
   sistemas: { label: 'Abrir página de Sistemas', chamada: 'Ver todos os sistemas →' },
+  design: { label: 'Abrir página de Design', chamada: 'Ver todas as artes →' },
 }
 
 interface FolderProps {
@@ -41,7 +42,7 @@ export function Folder({ ref, folder, index, isOpen, assembled, canHover, onActi
 
   const hovering = canHover && !isOpen && tilt !== null
   const n = folder.items.length
-  // pasta com página própria (Vídeo, Sistemas) aberta: o próximo clique leva à página
+  // pasta com página própria (Vídeo, Sistemas, Design) aberta: o próximo clique leva à página
   const pagina = PAGINAS[folder.id]
   const leadsToPage = pagina !== undefined && isOpen
 

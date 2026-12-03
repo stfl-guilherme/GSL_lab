@@ -31,11 +31,13 @@ export function Work() {
   //   fechada                → abre (e fecha a outra, porque openId é um só)
   //   aberta + Edição vídeo  → vai para a página de Edição
   //   aberta + Sistemas      → vai para a página de Sistemas
+  //   aberta + Design        → vai para a página de Design
   //   aberta + outras        → fecha
   function handleActivate(id: FolderId) {
     if (openId !== id) setOpenId(id)
     else if (id === 'video') navigate('/edicao-de-video')
     else if (id === 'sistemas') navigate('/sistemas')
+    else if (id === 'design') navigate('/design')
     else setOpenId(null)
   }
 
