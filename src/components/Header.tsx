@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import logo from '@/assets/gsl.png'
 import { scrollToSection } from '@/lib/scroll'
 import { cn } from '@/lib/utils'
+import { BotaoTema } from './BotaoTema'
 
 const links = [
   { id: 'sobre', label: 'Sobre' },
@@ -52,22 +53,26 @@ export function Header({ variant = 'home', sobreposto = false }: HeaderProps) {
         </Link>
       )}
 
-      {variant === 'home' && (
-        <nav aria-label="Seções" className="flex gap-[18px] text-[13px] font-medium md:gap-9 md:text-[14px]">
-          {links.map((link) => (
-            // "group" deixa o filho (o sublinhado) reagir ao hover do link
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              onClick={go(link.id)}
-              className="group relative inline-flex min-h-11 items-center hover:text-brand"
-            >
-              {link.label}
-              <span className="absolute inset-x-0 bottom-2 h-[1.5px] origin-left scale-x-0 bg-brand transition-transform duration-[350ms] group-hover:scale-x-100" />
-            </a>
-          ))}
-        </nav>
-      )}
+      {/* links e botão juntos à direita; nas páginas internas sobra só o botão */}
+      <div className="flex items-center gap-[18px] md:gap-9">
+        {variant === 'home' && (
+          <nav aria-label="Seções" className="flex gap-[18px] text-[13px] font-medium md:gap-9 md:text-[14px]">
+            {links.map((link) => (
+              // "group" deixa o filho (o sublinhado) reagir ao hover do link
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={go(link.id)}
+                className="group relative inline-flex min-h-11 items-center hover:text-brand"
+              >
+                {link.label}
+                <span className="absolute inset-x-0 bottom-2 h-[1.5px] origin-left scale-x-0 bg-brand transition-transform duration-[350ms] group-hover:scale-x-100" />
+              </a>
+            ))}
+          </nav>
+        )}
+        <BotaoTema />
+      </div>
     </header>
   )
 }

@@ -16,15 +16,15 @@ export function CarrosselSecao() {
       // CELULAR — pb de 72px: espaço da barra inferior. O before é o degradê
       // de 200px LOGO ACIMA da seção, onde as artes que caem vão sumindo.
       // DESKTOP — a seção é transparente; o degradê é o espaçador de cima.
-      className="relative z-[4] flex min-h-svh flex-col overflow-x-clip bg-white pb-[72px] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-[200px] before:bg-linear-to-b before:from-white/0 before:to-white md:bg-transparent md:pb-0 md:before:hidden"
+      className="relative z-[4] flex min-h-svh flex-col overflow-x-clip bg-background pb-[72px] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-[200px] before:bg-linear-to-b before:from-background/0 before:to-background md:bg-transparent md:pb-0 md:before:hidden"
       style={{ '--dz-pe-artes': PE_ARTES_DESKTOP - 1 } as CSSProperties}
     >
       {/* termina em branco exatamente onde o palco começa */}
       <div aria-hidden="true" className="carrossel-degrade flex-1" />
-      <div className="bg-white">
+      <div className="bg-background">
         <CarrosselFoco slides={slidesFoco} />
       </div>
-      <div className="flex-1 bg-white" />
+      <div className="flex-1 bg-background" />
     </section>
   )
 }

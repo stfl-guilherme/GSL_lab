@@ -15,7 +15,7 @@ const REGUA = ['00:00', '00:01', '00:02', '00:03']
 const CLIPES = [
   { nome: 'Vídeo', className: 'tl-clip-1 bg-brand text-white' },
   { nome: 'Legendas', className: 'tl-clip-2 bg-rabisco text-ink' },
-  { nome: 'Áudio', className: 'tl-clip-3 bg-ink text-white' },
+  { nome: 'Áudio', className: 'tl-clip-3 bg-ink text-background' },
 ]
 
 // Os números abaixo precisam bater com a animação da agulha no index.css

@@ -30,7 +30,7 @@ export function PaginaNav({ meio, noContato }: PaginaNavProps) {
         items={items}
         // controlado pelo scroll: 2 = Contato, 1 = o do meio. O 0 (Voltar) nunca.
         activeIndex={noContato ? 2 : 1}
-        className="pointer-events-auto rounded-xl border-line bg-white shadow-[0_8px_24px_rgb(43_43_46/.10)]"
+        className="pointer-events-auto rounded-xl border-line bg-surface shadow-[0_8px_24px_rgb(43_43_46/.10)]"
       />
     </div>
   )

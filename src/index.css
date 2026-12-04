@@ -2,6 +2,10 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* "dark:" passa a valer quando há a classe .dark (no <html>), e não conforme o
+   sistema operacional, que é o padrão do Tailwind v4. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ------------------------------------------------------------------
    Fonte da marca: Garet (Book = 400, Heavy = 800), em public/fonts/.
    O design usa também o peso 500; como a Garet não tem esse peso aqui,
@@ -35,6 +39,10 @@
   --color-off: #f6f5f3;     /* fundo claro */
   --color-line: #e9e8e5;    /* linhas e bordas */
   --color-creme: #f1eeea;   /* fundo dos slides do carrossel (página Design) */
+  --color-surface: #fff;    /* cards, modais e botões sobre o fundo */
+  /* vale só para text-brand: no escuro o TEXTO vermelho clareia, mas
+     bg-brand e border-brand continuam #c1290a */
+  --text-color-brand: #c1290a;
 
   --font-sans: "Garet", "Montserrat", ui-sans-serif, system-ui, sans-serif;
   /* código do hero da página Sistemas (carregada no index.html) */
@@ -62,11 +70,12 @@
    componentes de src/components/ui já nascem com a identidade do site.
    ------------------------------------------------------------------ */
 :root {
+  --rabisco-tinta: #000; /* cor aplicada pela máscara dos rabiscos */
   --background: #fff;
   --foreground: var(--color-ink);
-  --card: #fff;
+  --card: var(--color-surface);
   --card-foreground: var(--color-ink);
-  --popover: #fff;
+  --popover: var(--color-surface);
   --popover-foreground: var(--color-ink);
   --primary: var(--color-brand);
   --primary-foreground: #fff;
@@ -81,6 +90,22 @@
   --input: var(--color-line);
   --ring: var(--color-brand);
   --radius: 0.625rem;
+}
+
+/* Tema escuro: só redefine as variáveis. Quem usa bg-background, text-ink,
+   border-line… troca sozinho. */
+.dark {
+  color-scheme: dark; /* barra de rolagem e controles nativos escuros */
+  --background: #151514;
+  --color-surface: #1f1e1c;
+  --color-ink: #eceae5;
+  --color-mute: #a3a19b;
+  --color-off: #1c1b1a;
+  --color-line: #33322f;
+  --color-creme: #242320;
+  --color-rabisco: #3a3935;
+  --text-color-brand: #e8553a;
+  --rabisco-tinta: #eceae5;
 }
 
 @theme inline {
@@ -225,6 +250,8 @@
       background-position: right 14px center;
     }
   }
+  /* no escuro o clipe de áudio fica claro, então a onda passa a ser escura */
+  .dark .tl-clip-3 { background-image: repeating-linear-gradient(90deg, rgb(21 21 20 / .22) 0 2px, transparent 2px 7px); }
   .tl-head { left: 100%; animation: playhead 2.6s linear .4s both; }
   .tl-tag  { translate: -100% 0; animation: playhead-tag 2.6s linear .4s both; }
 
@@ -330,7 +357,7 @@
   @variant md {
     .carrossel-degrade {
       --dz-degrade-inicio: max(0px, calc(var(--hero-h) * var(--dz-pe-artes) + 24px));
-      background-image: linear-gradient(to bottom, transparent var(--dz-degrade-inicio), #fff 100%);
+      background-image: linear-gradient(to bottom, transparent var(--dz-degrade-inicio), var(--background) 100%);
     }
   }
 
@@ -350,6 +377,16 @@
     border-radius: 16px;
     outline: 2px solid var(--color-brand);
     outline-offset: 8px;
+  }
+
+  /* ---------- Rabiscos de uma cor só ----------
+     A PNG vira MÁSCARA: ela dá o formato e a transparência; a cor vem de
+     --rabisco-tinta. Assim o mesmo arquivo serve para os dois temas. */
+  .rabisco-mascara {
+    display: block;
+    background-color: var(--rabisco-tinta);
+    -webkit-mask: var(--mascara) center / 100% 100% no-repeat;
+    mask: var(--mascara) center / 100% 100% no-repeat;
   }
 
   /* ---------- Revelar ao rolar (componente <Reveal>) ---------- */
@@ -387,6 +424,12 @@
     transition: transform .45s cubic-bezier(.2, .8, .2, 1);
   }
 
+  .dark .folder-front {
+    /* quase opaco embaixo, onde fica o texto: atrás há vermelho e fotos */
+    background: linear-gradient(180deg, rgb(31 30 28 / .84), rgb(31 30 28) 82%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .14);
+  }
+
   .folder-name { display: block; font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
   .folder[data-id="sistemas"] .folder-name { font-size: 24px; }
 
@@ -416,7 +459,7 @@
     position: absolute; left: 50%; display: block;
     transform-origin: 50% 100%;
     transition: transform .6s cubic-bezier(.2, .85, .25, 1);
-    overflow: hidden; border-radius: 10px; background: #fff; text-align: left; cursor: pointer;
+    overflow: hidden; border-radius: 10px; background: var(--color-surface); text-align: left; cursor: pointer;
     box-shadow: 0 10px 24px rgb(43 43 46 / .16), 0 0 0 1px rgb(43 43 46 / .06);
   }
   .folder[data-id="sistemas"]  .file-card { width: 43%;   bottom: 41%; }
@@ -441,6 +484,15 @@
   /* ---------- Visualizador (lightbox) ---------- */
   .lightbox-bg   { animation: fade-in .3s ease both; }
   .lightbox-card { animation: pop .45s cubic-bezier(.2, .9, .25, 1) both; }
+}
+
+/* ---------- Troca de tema (View Transitions) ----------
+   Tira o fade padrão do navegador: a única animação é o círculo, feito em
+   src/hooks/useTheme.ts. mix-blend-mode normal evita as cores se somarem. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* "Reduzir animações" ligado no sistema: tudo aparece pronto. */

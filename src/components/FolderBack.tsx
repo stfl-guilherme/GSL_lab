@@ -25,10 +25,10 @@ export function FolderBack({ id }: { id: FolderId }) {
 
   // vídeo: grafite com "furos" de filme e um REC
   return (
-    <div className="folder-back bg-ink">
+    <div className="folder-back bg-[#2b2b2e]">
       <span className={`${film} top-[3%]`} />
       <span className={`${film} top-[20%]`} />
-      <span className="absolute top-[9.5%] right-[7%] flex items-center gap-1.5 text-[10px] tracking-[.2em] text-rabisco">
+      <span className="absolute top-[9.5%] right-[7%] flex items-center gap-1.5 text-[10px] tracking-[.2em] text-[#dcdbd8]">
         <span className="size-2 rounded-full bg-brand" />
         REC
       </span>

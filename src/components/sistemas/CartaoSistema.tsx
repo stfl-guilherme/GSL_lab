@@ -97,14 +97,14 @@ export function CartaoSistema({ ref, sistema, escondido, morph, inclina, onAbrir
 
             <span
               aria-hidden="true"
-              className="absolute top-4 right-4 grid size-11 place-items-center rounded-full bg-white/94 text-ink transition-[rotate] duration-400 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:rotate-45 group-focus-visible:rotate-45"
+              className="absolute top-4 right-4 grid size-11 place-items-center rounded-full bg-surface/94 text-ink transition-[rotate] duration-400 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:rotate-45 group-focus-visible:rotate-45"
             >
               <Plus className="size-5" strokeWidth={2} />
             </span>
 
             {/* Faixa de vidro. Dentro de <button> só cabe texto "em linha"
                 (nada de h3, p ou ul), por isso tudo aqui é <span>. */}
-            <span className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 border-t border-white/60 bg-white/72 px-[18px] pt-4 pb-[18px] backdrop-blur-[16px] md:px-6 md:pt-[18px] md:pb-5">
+            <span className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 border-t border-white/60 bg-surface/72 dark:border-line dark:bg-surface/88 px-[18px] pt-4 pb-[18px] backdrop-blur-[16px] md:px-6 md:pt-[18px] md:pb-5">
               <motion.span
                 layoutId={morph ? ids.nome : undefined}
                 transition={FECHAR}

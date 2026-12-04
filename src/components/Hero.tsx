@@ -1,6 +1,7 @@
 import gsl from '@/assets/hero-gsl.png'
 import lab from '@/assets/hero-lab.png'
 import rabisco from '@/assets/hero-rabisco.png'
+import { RabiscoTinta } from './RabiscoTinta'
 
 // As três imagens têm exatamente o mesmo tamanho (1400 × 884) e foram
 // recortadas na mesma posição do logo. Por isso basta empilhá-las uma
@@ -22,8 +23,8 @@ export function Hero() {
 
       {/* alt vazio: as imagens são decorativas, o título acima já diz o que é */}
       <div className="relative -mt-5 aspect-[1400/884] w-full max-w-[880px] md:-mt-10">
-        <img src={rabisco} alt="" className="hero-rabisco absolute inset-0 size-full" />
-        <img src={lab} alt="" className="hero-lab absolute inset-0 size-full" />
+        <RabiscoTinta src={rabisco} className="hero-rabisco absolute inset-0 size-full" />
+        <RabiscoTinta src={lab} className="hero-lab absolute inset-0 size-full" />
         <img src={gsl} alt="" className="hero-gsl absolute inset-0 size-full" />
       </div>
 

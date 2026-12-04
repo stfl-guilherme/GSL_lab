@@ -26,7 +26,7 @@ export function Lightbox({ item, onClose }: LightboxProps) {
           event.preventDefault()
           if (opener instanceof HTMLElement) opener.focus()
         }}
-        className="lightbox-card max-w-[min(92vw,880px)] cursor-auto rounded-[18px] bg-white p-3 shadow-[0_30px_80px_rgb(43_43_46/.22)]"
+        className="lightbox-card max-w-[min(92vw,880px)] cursor-auto rounded-[18px] bg-surface p-3 shadow-[0_30px_80px_rgb(43_43_46/.22)]"
       >
         <LightboxMedia item={item} />
 
@@ -37,7 +37,7 @@ export function Lightbox({ item, onClose }: LightboxProps) {
 
         <DialogClose
           aria-label="Fechar"
-          className="absolute -top-4 -right-4 grid size-11 cursor-pointer place-items-center rounded-full bg-ink text-white"
+          className="absolute -top-4 -right-4 grid size-11 cursor-pointer place-items-center rounded-full bg-ink text-background"
         >
           <Icon name="close" size={18} />
         </DialogClose>

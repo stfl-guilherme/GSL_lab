@@ -1,5 +1,6 @@
 import { Reveal } from '@/components/Reveal'
-import { bannerCanal, canais } from '@/data/design'
+import { bannerCanal, canais, itemDoVisualizador } from '@/data/design'
+import { ArteAmpliavel } from './ArteAmpliavel'
 import { Faixa } from './Faixa'
 import { TituloSecao } from './TituloSecao'
 
@@ -13,7 +14,7 @@ export function CanaisSecao() {
       id={ID_CANAIS}
       aria-labelledby="canais-titulo"
       // pb-0: o espaço até a Minissérie fica todo no topo dela (--dz-minisserie-topo)
-      className="relative z-[4] bg-white pt-(--dz-secao-topo) pb-0"
+      className="relative z-[4] bg-background pt-(--dz-secao-topo) pb-0"
     >
       <div className="wrap">
         <Reveal>
@@ -32,9 +33,9 @@ export function CanaisSecao() {
               // <figure> + <figcaption>: a legenda fica LIGADA à imagem
               // para o leitor de tela, e não solta na página.
               <figure>
-                <div className="aspect-[4/5] overflow-hidden rounded-[14px] bg-ink">
+                <ArteAmpliavel item={itemDoVisualizador(`canal-${canal.nome}`, canal.arte)} className="aspect-[4/5] bg-[#2b2b2e]">
                   <img src={canal.arte.src} alt={canal.arte.alt} className="size-full object-cover" />
-                </div>
+                </ArteAmpliavel>
                 <figcaption className="mt-(--dz-card-legenda)">
                   <span className="block text-[16px] font-extrabold md:text-[18px]">{canal.nome}</span>
                   <span className="mt-1 block text-[14px] text-mute">Post de lançamento · Instagram</span>
@@ -49,15 +50,26 @@ export function CanaisSecao() {
             No desktop (md) ele volta a aparecer inteiro. */}
         <Reveal delay={1}>
           <figure className="mt-(--dz-grade-banner)">
-            <img
-              src={bannerCanal.src}
-              alt={bannerCanal.alt}
-              // width/height reais: o navegador reserva a altura certa
-              // antes de a imagem chegar (a página não "pula")
-              width={bannerCanal.largura}
-              height={bannerCanal.altura}
-              className="block aspect-[37/10] h-auto w-full rounded-[14px] object-cover md:aspect-auto"
-            />
+            <ArteAmpliavel
+              item={{
+                id: 'banner-bytepapo',
+                kind: 'image',
+                name: 'Banner do canal',
+                detail: 'Byte Papo · YouTube',
+                image: bannerCanal.src,
+                alt: bannerCanal.alt,
+              }}
+            >
+              <img
+                src={bannerCanal.src}
+                alt={bannerCanal.alt}
+                // width/height reais: o navegador reserva a altura certa
+                // antes de a imagem chegar (a página não "pula")
+                width={bannerCanal.largura}
+                height={bannerCanal.altura}
+                className="block aspect-[37/10] h-auto w-full object-cover md:aspect-auto"
+              />
+            </ArteAmpliavel>
             <figcaption className={legendaClass}>Banner do canal · Byte Papo</figcaption>
           </figure>
         </Reveal>

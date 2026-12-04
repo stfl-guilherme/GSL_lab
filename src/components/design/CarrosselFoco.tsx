@@ -1,4 +1,5 @@
-import { useRef, type CSSProperties } from 'react'
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { Lightbox } from '@/components/Lightbox'
 import type { SlideCarrossel } from '@/data/design'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { cn } from '@/lib/utils'
@@ -22,12 +23,23 @@ export function CarrosselFoco({ slides, legenda = 'funcao' }: CarrosselFocoProps
   const reduzir = useMediaQuery('(prefers-reduced-motion: reduce)')
   const indice = indiceAtual(pos) // derivado: não é guardado em estado
 
-  function irAte(d: number) {
+  // slide aberto no visualizador (null = nenhum)
+  const [ampliado, setAmpliado] = useState<number | null>(null)
+
+  // clique num slide: o do centro abre grande; os dos lados vêm para o centro
+  function clicar(d: number, i: number) {
     if (acabouDeArrastar.current) return
     // o clique deixaria o foco no botão da arte; passa para o palco, onde
     // as setas do teclado funcionam
     palco.current?.focus({ preventScroll: true })
-    irPara(Math.round(posRef.current + d)) // caminho mais curto na tela
+    if (Math.abs(d) < 0.5) setAmpliado(i)
+    else irPara(Math.round(posRef.current + d)) // caminho mais curto na tela
+  }
+
+  // teclado: Enter amplia o slide do centro; as outras teclas movem
+  function aoTeclar(e: KeyboardEvent) {
+    if (e.key === 'Enter') setAmpliado(indiceAtual(posRef.current))
+    else onKeyDown(e)
   }
 
   return (
@@ -36,9 +48,9 @@ export function CarrosselFoco({ slides, legenda = 'funcao' }: CarrosselFocoProps
         ref={palco}
         role="region"
         aria-roledescription="carrossel"
-        aria-label="Carrossel 3 segundos. Use as setas do teclado para trocar de slide."
+        aria-label="Carrossel 3 segundos. Use as setas do teclado para trocar de slide e Enter para ampliar."
         tabIndex={0}
-        onKeyDown={onKeyDown}
+        onKeyDown={aoTeclar}
         {...eventos}
         // touch-pan-y: o dedo na vertical continua rolando a página
         // foco-palco: contorno em volta da arte em foco (index.css)
@@ -63,11 +75,15 @@ export function CarrosselFoco({ slides, legenda = 'funcao' }: CarrosselFocoProps
               key={j}
               type="button"
               tabIndex={-1}
-              aria-label={`Ir para o slide ${mod(j, TOTAL) + 1}`}
+              aria-label={`${Math.abs(d) < 0.5 ? 'Ampliar' : 'Ir para'} o slide ${mod(j, TOTAL) + 1}`}
               // j 4..7 são as segundas cópias: o leitor de tela as ignora
               aria-hidden={j >= TOTAL || undefined}
-              onClick={() => irAte(d)}
-              className="absolute cursor-[inherit] overflow-hidden rounded-[14px] bg-creme p-0 outline-none"
+              onClick={() => clicar(d, j % TOTAL)}
+              className={cn(
+                'absolute overflow-hidden rounded-[14px] bg-creme p-0 outline-none',
+                // lupa só no slide do centro; arrastando, vale o cursor do palco
+                Math.abs(d) < 0.5 && !arrastando ? 'cursor-zoom-in' : 'cursor-[inherit]',
+              )}
               style={{
                 left: g.ax,
                 top: g.ch / 2,
@@ -101,6 +117,21 @@ export function CarrosselFoco({ slides, legenda = 'funcao' }: CarrosselFocoProps
         anterior={anterior}
         proximo={proximo}
       />
+
+      {/* fora do palco: o toque no visualizador não vira arrasto do carrossel */}
+      {ampliado !== null && (
+        <Lightbox
+          item={{
+            id: `slide-${ampliado + 1}`,
+            kind: 'image',
+            name: `3 segundos · ${slides[ampliado].funcao}`,
+            detail: slides[ampliado].descricao,
+            image: slides[ampliado].src,
+            alt: slides[ampliado].alt,
+          }}
+          onClose={() => setAmpliado(null)}
+        />
+      )}
     </div>
   )
 }

@@ -180,7 +180,7 @@ export function ModalSistema({ atual, origem, reduzido, onTrocar, onFechar, devo
             <motion.div
               aria-hidden="true"
               // no celular o painel é opaco e cobre tudo: desfocar atrás só pesaria
-              className="absolute inset-0 bg-white/30 md:backdrop-blur-[8px]"
+              className="absolute inset-0 bg-background/30 md:backdrop-blur-[8px]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, transition: { duration: morph ? 0.5 : 0.2 } }}
@@ -207,8 +207,8 @@ export function ModalSistema({ atual, origem, reduzido, onTrocar, onFechar, devo
                 className={cn(
                   'relative outline-none',
                   desktop
-                    ? 'max-h-[90vh] w-[min(1320px,94vw)] overflow-auto overscroll-contain border border-white/70 bg-white/86 shadow-[0_24px_60px_rgb(43_43_46/.08)] backdrop-blur-[24px]'
-                    : 'flex h-dvh w-full flex-col bg-white', // h-dvh: a altura da tela visível (sem a barra do navegador)
+                    ? 'max-h-[90vh] w-[min(1320px,94vw)] overflow-auto overscroll-contain border border-white/70 bg-surface/86 dark:border-line shadow-[0_24px_60px_rgb(43_43_46/.08)] backdrop-blur-[24px]'
+                    : 'flex h-dvh w-full flex-col bg-surface', // h-dvh: a altura da tela visível (sem a barra do navegador)
                 )}
                 style={{ borderRadius: desktop ? 24 : 0 }}
               >
@@ -217,7 +217,7 @@ export function ModalSistema({ atual, origem, reduzido, onTrocar, onFechar, devo
                     <BotaoIcone
                       ref={fechar}
                       label="Fechar"
-                      className="absolute top-3 right-3 z-10 border-white shadow-[0_4px_14px_rgb(43_43_46/.18)]"
+                      className="absolute top-3 right-3 z-10 border-surface shadow-[0_4px_14px_rgb(43_43_46/.18)]"
                     >
                       <X />
                     </BotaoIcone>
@@ -267,7 +267,7 @@ export function ModalSistema({ atual, origem, reduzido, onTrocar, onFechar, devo
                         {video && (
                           <motion.span
                             {...surge}
-                            className="absolute top-3.5 left-3.5 rounded-full bg-ink/90 px-[11px] py-[7px] text-[12px] font-extrabold text-white"
+                            className="absolute top-3.5 left-3.5 rounded-full bg-[#2b2b2e]/90 px-[11px] py-[7px] text-[12px] font-extrabold text-white"
                           >
                             ▶ Vídeo · em loop, sem som
                           </motion.span>
@@ -316,7 +316,7 @@ export function ModalSistema({ atual, origem, reduzido, onTrocar, onFechar, devo
                             )}
                           >
                             <img src={m.src} alt="" className={cn('size-full', encaixe(m, true))} />
-                            <span className="absolute bottom-1.5 left-1.5 rounded-[6px] bg-white px-[7px] py-[3px] text-[11px] font-extrabold">
+                            <span className="absolute bottom-1.5 left-1.5 rounded-[6px] bg-surface px-[7px] py-[3px] text-[11px] font-extrabold">
                               {m.rotulo}
                             </span>
                           </button>
@@ -421,7 +421,7 @@ function BotaoIcone({ ref, label, className, children, ...resto }: BotaoIconePro
       type="button"
       aria-label={label}
       className={cn(
-        'grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-white text-ink transition-colors hover:border-ink [&_svg]:size-5',
+        'grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink [&_svg]:size-5',
         className,
       )}
       {...resto}
@@ -439,7 +439,7 @@ function BotaoLink({ href, principal, children }: { href: string; principal?: bo
       rel="noreferrer"
       className={cn(
         'inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full border-[1.5px] px-5 text-[15px] font-extrabold',
-        principal ? 'border-brand bg-brand text-white' : 'border-ink bg-white text-ink',
+        principal ? 'border-brand bg-brand text-white dark:border-[#e8553a]' : 'border-ink bg-surface text-ink',
       )}
     >
       {children}
