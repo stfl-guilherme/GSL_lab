@@ -23,7 +23,7 @@ export interface Tela {
 export interface Logo {
   fonte: string // ex.: "'Baloo 2', sans-serif"
   peso: number
-  partes: { texto: string; cor: string; corEscura?: string }[] // juntas formam o nome
+  partes: { texto: string; cor: string }[] // juntas formam o nome
 }
 
 export interface Sistema {
@@ -59,8 +59,8 @@ export const sistemas: Sistema[] = [
       fonte: "'Baloo 2', sans-serif",
       peso: 800,
       partes: [
-        { texto: 'Já', cor: '#157A2E', corEscura: '#3DBB5A' },
-        { texto: 'NaCaixa', cor: '#142028', corEscura: '#ECEAE5' },
+        { texto: 'Já', cor: '#157A2E' },
+        { texto: 'NaCaixa', cor: '#142028' },
       ],
     },
     resumo: 'Controle financeiro pessoal sem planilha.',

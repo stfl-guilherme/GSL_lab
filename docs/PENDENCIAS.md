@@ -15,9 +15,6 @@ No código, as pendências de conteúdo também estão marcadas com `TODO`.
 
 - [ ] **Sistema 3:** textos (`[...]`), links e prints em `src/data/sistemas.ts` (hoje são `.svg` provisórios). O 2º sistema é o próprio GSL Lab: revisar os textos dele. O JáNaCaixa ainda tem `[Função 2]`, `[Função 3]`, a revisão do "problema" e o link da demo.
 
-- [ ] **Logo do rodapé no tema escuro:** criar `src/assets/logo-completo-escuro.png` (1200 × 829, fundo transparente). O `Footer.tsx` passa a usá-lo sozinho.
-- [ ] **Cabeçalho em 320 px:** com o botão de tema, o logo é espremido e encosta em "Sobre". Decidir o ajuste.
-
 ## 2. Revisão de responsividade
 
 Conferir em 390 px (celular) e 1440 px (desktop), e também nas larguras do meio.

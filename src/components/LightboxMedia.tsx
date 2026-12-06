@@ -3,7 +3,7 @@ import { Icon } from './Icon'
 import { SiteMockup } from './SiteMockup'
 
 const playClass =
-  'absolute top-1/2 left-1/2 grid size-[72px] -translate-1/2 place-items-center rounded-full bg-white/[.92] text-[#c1290a]'
+  'absolute top-1/2 left-1/2 grid size-[72px] -translate-1/2 place-items-center rounded-full bg-white/[.92] text-brand'
 
 // O conteúdo grande do visualizador: muda conforme o tipo do item.
 export function LightboxMedia({ item }: { item: PortfolioItem }) {
@@ -27,7 +27,7 @@ export function LightboxMedia({ item }: { item: PortfolioItem }) {
 
   // vídeo: capa vertical 9:16 com o botão de play por cima
   return (
-    <div className="relative aspect-[9/16] w-[min(calc(min(72vh,640px)*9/16),calc(92vw-24px))] overflow-hidden rounded-[10px] bg-[#2b2b2e]">
+    <div className="relative aspect-[9/16] w-[min(calc(min(72vh,640px)*9/16),calc(92vw-24px))] overflow-hidden rounded-[10px] bg-ink">
       {item.thumbnail && <img src={item.thumbnail} alt="" className="block size-full object-cover" />}
 
       {/* Com "url" no portfolio.ts: o play abre o vídeo em nova aba.

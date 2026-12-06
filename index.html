@@ -10,20 +10,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Baloo+2:wght@800&display=swap" />
-    <!-- Tema antes da primeira pintura (evita o "flash" claro). É síncrono de
-         propósito. A chave 'gsl-tema' é a mesma de src/hooks/useTheme.ts. -->
-    <script>
-      ;(function () {
-        var tema = null
-        try {
-          tema = localStorage.getItem('gsl-tema')
-        } catch (e) {}
-        if (tema !== 'light' && tema !== 'dark') {
-          tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-        }
-        document.documentElement.classList.toggle('dark', tema === 'dark')
-      })()
-    </script>
     <title>GSL Lab — Sistemas, design e edição de vídeo</title>
   </head>
   <body>

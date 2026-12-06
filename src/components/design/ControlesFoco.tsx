@@ -24,7 +24,7 @@ function Seta({ rotulo, onClick, children }: { rotulo: string; onClick: () => vo
       type="button"
       aria-label={rotulo}
       onClick={onClick}
-      className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-line bg-surface text-ink transition-colors duration-[250ms] hover:border-ink hover:bg-ink hover:text-background"
+      className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-line bg-white text-ink transition-colors duration-[250ms] hover:border-ink hover:bg-ink hover:text-white"
     >
       {children}
     </button>

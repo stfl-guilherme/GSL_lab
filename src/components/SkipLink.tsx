@@ -16,7 +16,7 @@ export function SkipLink() {
     <a
       href="#topo"
       onClick={skipToContent}
-      className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-20 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2.5 focus:text-[14px] focus:text-background"
+      className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-20 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2.5 focus:text-[14px] focus:text-white"
     >
       Pular para o conteúdo
     </a>

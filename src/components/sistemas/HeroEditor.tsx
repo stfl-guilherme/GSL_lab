@@ -122,7 +122,7 @@ export function HeroEditor() {
         {/* ---------- Editor ---------- */}
         <div
           aria-hidden="true"
-          className="sh-editor overflow-hidden rounded-[14px] border border-line bg-surface font-mono text-[12px] leading-[22px] md:text-[14px] md:leading-[26px]"
+          className="sh-editor overflow-hidden rounded-[14px] border border-line bg-white font-mono text-[12px] leading-[22px] md:text-[14px] md:leading-[26px]"
         >
           <div className="flex h-9 items-center gap-4 border-b border-line bg-off px-4 md:h-10">
             <span className="flex gap-1.5">

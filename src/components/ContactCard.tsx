@@ -22,7 +22,7 @@ export function ContactCard({ contact, espacoso = false }: { contact: ContactLin
       {/* "contents" faz esta linha sumir no celular: ícone e seta viram
           filhos diretos do link e a seta vai para o fim com order-3 */}
       <span className="contents md:flex md:items-center md:justify-between">
-        <span className="grid size-11 place-items-center rounded-full border border-line text-ink transition-colors duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-white dark:group-hover:border-[#e8553a] md:size-12">
+        <span className="grid size-11 place-items-center rounded-full border border-line text-ink transition-colors duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-white md:size-12">
           <Icon name={contact.icon} />
         </span>
         <Icon

@@ -36,7 +36,7 @@ export function BarraClipes({ artigos, cur, progress }: BarraClipesProps) {
   }
 
   return (
-    <div className="sticky top-0 z-30 hidden border-b border-line bg-background pt-3 pb-3.5 md:block">
+    <div className="sticky top-0 z-30 hidden border-b border-line bg-white pt-3 pb-3.5 md:block">
       <div className={WRAP_VIDEOS}>
         {/* "relative": a agulha (absolute) se posiciona em relação a este bloco.
             pt-[30px]: espaço em cima para a etiqueta da agulha caber. */}

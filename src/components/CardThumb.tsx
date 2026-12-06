@@ -26,7 +26,7 @@ export function CardThumb({ item }: { item: PortfolioItem }) {
   // vídeo: capa vertical; sem capa, um fundo escuro com o ícone de play
   if (!item.thumbnail) {
     return (
-      <span className="grid aspect-[9/16] w-full place-items-center bg-[#2b2b2e] text-white/70">
+      <span className="grid aspect-[9/16] w-full place-items-center bg-ink text-white/70">
         <Icon name="play" />
       </span>
     )

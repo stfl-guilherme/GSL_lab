@@ -19,7 +19,7 @@ export function BackButton({ escondido = false }: BackButtonProps) {
       onClick={voltar}
       aria-label="Voltar ao início"
       className={cn(
-        'fixed top-1/2 left-6 z-30 hidden size-16 -translate-y-1/2 cursor-pointer place-items-center rounded-xl border border-line bg-surface shadow-[0_8px_24px_rgb(43_43_46/.10)] transition-[color,opacity,visibility] duration-300 hover:text-brand md:grid',
+        'fixed top-1/2 left-6 z-30 hidden size-16 -translate-y-1/2 cursor-pointer place-items-center rounded-xl border border-line bg-white shadow-[0_8px_24px_rgb(43_43_46/.10)] transition-[color,opacity,visibility] duration-300 hover:text-brand md:grid',
         // invisible (visibility: hidden) e não só opacity-0: escondido, o
         // botão também sai do Tab e não recebe clique. A visibility entra
         // na transição para a troca acontecer junto com o fade.
