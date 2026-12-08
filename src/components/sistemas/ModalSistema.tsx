@@ -11,6 +11,7 @@ import { NomeSistema } from './NomeSistema'
 interface ModalSistemaProps {
   atual: string // slug do sistema mostrado agora
   origem: string // slug do cartão que abriu o modal (é para ele que o morph volta)
+  telaInicial?: number // imagem em que o modal abre (print do hero); sem ele, a 1ª
   reduzido: boolean // "reduzir animações" ligado: só um fade de 0,2 s
   onTrocar: (slug: string) => void
   onFechar: () => void
@@ -37,7 +38,7 @@ function listarMidias(s: Sistema, desktop: boolean): Midia[] {
 const encaixe = (m: Midia, desktop: boolean) =>
   m.formato === (desktop ? 'desktop' : 'celular') ? 'object-cover object-left-top' : 'object-contain'
 
-export function ModalSistema({ atual, origem, reduzido, onTrocar, onFechar, devolverFoco }: ModalSistemaProps) {
+export function ModalSistema({ atual, origem, telaInicial = 0, reduzido, onTrocar, onFechar, devolverFoco }: ModalSistemaProps) {
   const desktop = useMediaQuery('(min-width: 47.5625rem)')
   // Morph (crescer a partir do cartão) só no desktop: no celular o painel
   // ocupa a tela toda e animar o tamanho dele travava. Lá ele sobe da base.
@@ -47,7 +48,7 @@ export function ModalSistema({ atual, origem, reduzido, onTrocar, onFechar, devo
 
   // Miniatura escolhida. Guarda o slug junto: trocou de sistema, a escolha
   // antiga deixa de valer e volta para a 1ª mídia, sem precisar de efeito.
-  const [escolha, setEscolha] = useState({ slug: atual, i: 0 })
+  const [escolha, setEscolha] = useState({ slug: atual, i: telaInicial })
 
   const sistema = buscarSistema(atual)
   if (!sistema) return null
@@ -394,8 +395,9 @@ export function ModalSistema({ atual, origem, reduzido, onTrocar, onFechar, devo
 }
 
 // ---------- Pecinhas do modal ----------
+// Exportadas: a folha do celular (FolhaSistema) usa as mesmas.
 
-function Bloco({ titulo, children }: { titulo: string; children: ReactNode }) {
+export function Bloco({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <div>
       <h3 className="mb-2 text-[11px] font-extrabold tracking-[.2em] text-brand uppercase">{titulo}</h3>
@@ -431,7 +433,7 @@ function BotaoIcone({ ref, label, className, children, ...resto }: BotaoIconePro
   )
 }
 
-function BotaoLink({ href, principal, children }: { href: string; principal?: boolean; children: ReactNode }) {
+export function BotaoLink({ href, principal, children }: { href: string; principal?: boolean; children: ReactNode }) {
   return (
     <a
       href={href}

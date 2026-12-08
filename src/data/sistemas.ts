@@ -90,6 +90,27 @@ export const sistemas: Sistema[] = [
     ],
   },
   {
+    // TODO: tudo entre [colchetes] e os prints .svg são provisórios.
+    // 3 prints do hero são do Audota: ele precisa existir aqui para o
+    // clique abrir o detalhe certo. Sem demoUrl por enquanto.
+    slug: 'audota',
+    nome: 'Audota',
+    resumo: 'Adoção de cães: perfis, lista e cadastro de adoção.',
+    stack: ['[Tecnologia 1]', '[Tecnologia 2]', '[Tecnologia 3]'],
+    problema: '[Qual problema o Audota resolve.]',
+    oQueFaz: ['[Função 1]', '[Função 2]', '[Função 3]'],
+    meuPapel: '[O que você fez neste projeto.]',
+    codigoUrl: 'https://github.com/stfl-guilherme/[audota]',
+    printDesktop: arquivo('audota-perfil-desktop.svg'),
+    rotuloCapa: 'Perfil do cão',
+    printCelular: arquivo('audota-capa-celular.svg'),
+    telasExtras: [
+      { rotulo: 'Lista de cães', src: arquivo('audota-lista-desktop.svg') },
+      { rotulo: 'Cadastro de adoção', src: arquivo('audota-cadastro-desktop.svg') },
+    ],
+    telasCelular: [{ rotulo: 'Perfil do cão', src: arquivo('audota-perfil-celular.svg'), formato: 'celular' }],
+  },
+  {
     // Este próprio site. Sem demoUrl: quem vê o modal já está na "demo".
     // Os textos são um ponto de partida: revise com as suas palavras.
     slug: 'gsl-lab',
@@ -137,3 +158,70 @@ export const sistemas: Sistema[] = [
 // SLUG do sistema aberto, não a posição no array: assim um link direto
 // (/#/sistemas/ja-na-caixa) só precisa ler o slug da URL.
 export const buscarSistema = (slug: string) => sistemas.find((s) => s.slug === slug)
+
+// ---------- Telas do celular (cartão da fileira e galeria da folha) ----------
+// A galeria da folha começa pelas telas de uso (telasCelular, a 1ª é a
+// "Tela principal") e termina na capa (printCelular, 4:5). A capa entra
+// inteira (contain) no quadro alto do celular; as outras preenchem (cover).
+export interface TelaFolha {
+  rotulo: string
+  src: string
+  inteira: boolean // true = object-contain (a capa 4:5)
+}
+
+export function telasDaFolha(s: Sistema): TelaFolha[] {
+  const uso = (s.telasCelular ?? []).map((t) => ({ rotulo: t.rotulo, src: t.src, inteira: false }))
+  return [...uso, { rotulo: s.rotuloCapa ?? 'Celular', src: s.printCelular, inteira: true }]
+}
+
+// Imagem do cartão da fileira (celular): uma tela de uso, nunca o login.
+export const capaFileira = (s: Sistema) => s.telasCelular?.[0]?.src ?? s.printCelular
+
+// ---------- Prints do hero ----------
+// Referência: docs/referencia-sistemas-hero-macbook.md (seções 1 e 2).
+// Posição em CSS pronto ('32%', '22px', 'calc(50% + 73px)'): no desktop
+// é % do hero; no celular, px (o hero do celular tem altura fixa).
+export interface PrintHero {
+  sistema: string // slug do sistema que o clique abre
+  // Índice da imagem em que o detalhe abre. Desktop: no modal
+  // ([printDesktop, ...telasExtras]); celular: na galeria (telasDaFolha).
+  // Sem ele, abre na 1ª.
+  tela?: number
+  rotulo: string // "perfil do cão" → aria-label "Abrir Audota: perfil do cão"
+  src: string
+  pos: { left: string; top: string; width: string }
+  rot: number // rotação final, em graus
+  k: number // 0–1: força da sombra
+  s: number // início da entrada (s)
+  d: number // duração da entrada (s)
+  b: number // curvatura do arco (fração da distância; sinal = lado)
+  j: number // ordem na volta ao rolar (0 volta primeiro)
+}
+
+// Desktop: telas de computador, mostradas em 16:9 (o tamanho dos prints reais).
+export const printsHeroDesktop: PrintHero[] = [
+  { sistema: 'audota', tela: 0, rotulo: 'perfil do cão', src: arquivo('audota-perfil-desktop.svg'),
+    pos: { left: '32%', top: '10%', width: '16%' }, rot: -2, k: 0.58, s: 1.1, d: 1, b: 0.12, j: 0 },
+  // O modal do JáNaCaixa não tem o gráfico no computador: abre na 1ª imagem.
+  { sistema: 'ja-na-caixa', rotulo: 'gráfico de gastos', src: arquivo('ja-na-caixa-grafico-desktop.svg'),
+    pos: { left: '8%', top: '24%', width: '19%' }, rot: -3.5, k: 1, s: 0.7, d: 0.95, b: 0.22, j: 4 },
+  { sistema: 'audota', tela: 1, rotulo: 'lista de cães', src: arquivo('audota-lista-desktop.svg'),
+    pos: { left: '66%', top: '20%', width: '17%' }, rot: 2.5, k: 0.7, s: 0.78, d: 0.8, b: -0.14, j: 3 },
+  { sistema: 'ja-na-caixa', tela: 0, rotulo: 'login', src: arquivo('ja-na-caixa-login-desktop.png'),
+    pos: { left: '76%', top: '56%', width: '15%' }, rot: -1, k: 0.39, s: 0.98, d: 0.75, b: 0.18, j: 1 },
+  { sistema: 'audota', tela: 2, rotulo: 'cadastro de adoção', src: arquivo('audota-cadastro-desktop.svg'),
+    pos: { left: '13%', top: '58%', width: '16%' }, rot: -2, k: 0, s: 0.92, d: 0.9, b: -0.1, j: 2 },
+]
+
+// Celular: telas de celular (9:19.5). b é o mesmo nos dois (o arco sempre sobe).
+export const printsHeroCelular: PrintHero[] = [
+  { sistema: 'ja-na-caixa', tela: 0, rotulo: 'tela principal', src: arquivo('ja-na-caixa-painel-celular.jpg'),
+    pos: { left: '22px', top: '96px', width: '100px' }, rot: -3, k: 1, s: 1.4, d: 0.8, b: 0.16, j: 0 },
+  // calc(50% + 73px) = 268px em 390px, e acompanha o centro em outras larguras
+  { sistema: 'audota', tela: 0, rotulo: 'perfil do cão', src: arquivo('audota-perfil-celular.svg'),
+    pos: { left: 'calc(50% + 73px)', top: '330px', width: '100px' }, rot: 2.5, k: 0, s: 1.6, d: 0.9, b: 0.16, j: 0 },
+]
+
+// O que aparece nas telas dos aparelhos (depois: vídeo em loop).
+export const telaMacbook = arquivo('ja-na-caixa-painel.png')
+export const telaIPhone = arquivo('ja-na-caixa-grafico-celular.jpg')

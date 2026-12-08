@@ -2,7 +2,7 @@ import { LayoutGrid } from 'lucide-react'
 import { PaginaNav } from '@/components/PaginaNav'
 import { useSecaoAtual } from '@/hooks/useSecaoAtual'
 import { scrollToElement } from '@/lib/scroll'
-import { ID_HERO } from './HeroEditor'
+import { ID_HERO } from './ids'
 import { ID_GRADE, ID_PROJETOS } from './ProjetosGrade'
 
 // Fora do componente: a lista não pode mudar a cada render (ver useSecaoAtual).
