@@ -15,7 +15,7 @@ import { ID_HERO } from './ids'
 // ---------------------------------------------------------------
 
 interface HeroIPhoneProps {
-  onAbrir: (slug: string, tela: number, el: HTMLElement) => void
+  onAbrirPrevia: (print: PrintHero, el: HTMLElement) => void // abre a prévia do print
   reduzido: boolean
 }
 
@@ -38,9 +38,9 @@ interface Medidas {
 
 const sombra = (k: number) =>
   `0 ${8 + 10 * k}px ${20 + 20 * k}px rgb(43 43 46 / ${0.1 + 0.04 * k})`
-const rotuloPrint = (p: PrintHero) => `Abrir ${buscarSistema(p.sistema)?.nome ?? p.sistema}: ${p.rotulo}`
+const rotuloPrint = (p: PrintHero) => `Ver print do ${buscarSistema(p.sistema)?.nome ?? p.sistema}: ${p.rotulo}`
 
-export function HeroIPhone({ onAbrir, reduzido }: HeroIPhoneProps) {
+export function HeroIPhone({ onAbrirPrevia, reduzido }: HeroIPhoneProps) {
   const hero = useRef<HTMLElement>(null)
   const titulo = useRef<HTMLHeadingElement>(null)
   const aparelho = useRef<HTMLDivElement>(null)
@@ -152,7 +152,7 @@ export function HeroIPhone({ onAbrir, reduzido }: HeroIPhoneProps) {
           type="button"
           aria-haspopup="dialog"
           aria-label={rotuloPrint(p)}
-          onClick={(e) => onAbrir(p.sistema, p.tela ?? 0, e.currentTarget)}
+          onClick={(e) => onAbrirPrevia(p, e.currentTarget)}
           className="mac-print iph-print"
           style={{ ...p.pos, '--rot': `${p.rot}deg` } as CSSProperties}
         >

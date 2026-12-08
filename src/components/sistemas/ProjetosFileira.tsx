@@ -53,11 +53,12 @@ export function ProjetosFileira({ id, reduzido, onAbrir }: ProjetosFileiraProps)
         aria-label="Sistemas — deslize para o lado"
         tabIndex={0}
         onScroll={aoRolar}
+        data-fileira // o "Ir ao projeto" rola esta fileira até o cartão
         className="mt-6 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto overscroll-x-contain px-5 [scrollbar-width:none] focus-visible:outline-3 focus-visible:-outline-offset-3 [&::-webkit-scrollbar]:hidden"
       >
         {sistemas.map((s) => (
           // 85vw: 85% da largura da TELA (o pedaço do próximo cartão aparece)
-          <div key={s.slug} className="shrink-0 basis-[85vw] snap-start">
+          <div key={s.slug} data-sistema={s.slug} className="shrink-0 basis-[85vw] snap-start">
             <button
               type="button"
               aria-haspopup="dialog"

@@ -183,6 +183,7 @@
 @keyframes folha-sobe  { from { transform: translateY(100%) } }
 @keyframes folha-desce { to { transform: translateY(100%) } }
 @keyframes folha-some  { to { opacity: 0 } }
+@keyframes previa-entra { from { opacity: 0; scale: .96 } }
 @keyframes foco-legenda { from { opacity: 0; translate: 0 60% } to { opacity: 1; translate: 0 0 } }
 
 @layer components {
@@ -377,6 +378,11 @@
   .folha[data-state="closed"]      { animation: folha-desce .3s cubic-bezier(.4, 0, 1, 1) forwards; }
   .folha-fundo[data-state="open"]  { animation: fade-in .3s ease; }
   .folha-fundo[data-state="closed"] { animation: folha-some .3s ease forwards; }
+
+  /* Prévia do print do hero (PreviaPrint). Só a entrada anima: ao
+     fechar ela sai na hora, e a página já pode rolar até o cartão. */
+  .previa[data-state="open"]       { animation: previa-entra .3s cubic-bezier(.22, 1, .36, 1); }
+  .previa-fundo[data-state="open"] { animation: fade-in .3s cubic-bezier(.22, 1, .36, 1); }
 
   /* ---------- Hero da página Design (artes penduradas) ----------
      Cada arte são 4 elementos aninhados, cada um com UM movimento.
@@ -598,4 +604,6 @@
      especificidade maior (classe + atributo) ganham da regra * acima. */
   .folha[data-state="open"],  .folha-fundo[data-state="open"]  { animation: fade-in .2s ease !important; }
   .folha[data-state="closed"], .folha-fundo[data-state="closed"] { animation: folha-some .2s ease forwards !important; }
+  /* Prévia: só o fade de .2s, sem a escala */
+  .previa[data-state="open"], .previa-fundo[data-state="open"] { animation: fade-in .2s ease !important; }
 }

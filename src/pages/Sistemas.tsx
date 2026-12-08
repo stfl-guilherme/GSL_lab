@@ -9,16 +9,27 @@ import { FolhaSistema } from '@/components/sistemas/FolhaSistema'
 import { HeroIPhone } from '@/components/sistemas/HeroIPhone'
 import { HeroMac } from '@/components/sistemas/HeroMac'
 import { ModalSistema } from '@/components/sistemas/ModalSistema'
+import { PreviaPrint } from '@/components/sistemas/PreviaPrint'
 import { ProjetosGrade } from '@/components/sistemas/ProjetosGrade'
+import { rolarAteCartao } from '@/components/sistemas/rolarAteCartao'
 import { SistemasNav } from '@/components/sistemas/SistemasNav'
+import type { PrintHero } from '@/data/sistemas'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 
 // Qual sistema está aberto. Guardado pelo SLUG (não pela posição).
 //   atual  = sistema na tela (muda com as setas / "Próximo sistema")
-//   origem = cartão da grade que abriu (o morph volta para ele);
-//            null = abriu por um print do hero (sem morph)
+//   origem = cartão da grade que abriu (o morph volta para ele)
 //   tela   = imagem em que o detalhe abre
-type Aberto = { atual: string; origem: string | null; tela: number } | null
+// O detalhe só abre por um cartão: os prints do hero abrem a prévia.
+type Aberto = { atual: string; origem: string; tela: number } | null
+
+// Espera n quadros: tempo para o React tirar a prévia da tela (e, com
+// ela, a trava de rolagem do Radix) antes de a página começar a rolar.
+const esperarQuadros = (n: number) =>
+  new Promise<void>((resolve) => {
+    const passo = (resta: number) => (resta === 0 ? resolve() : requestAnimationFrame(() => passo(resta - 1)))
+    passo(n)
+  })
 
 // Página /#/sistemas. Cabeçalho, Contato e Rodapé são os da home.
 export function Sistemas() {
@@ -39,9 +50,28 @@ export function Sistemas() {
   // fechar. Não aparece na tela, então não precisa ser estado.
   const voltarPara = useRef<HTMLElement | null>(null)
 
-  function abrir(slug: string, el: HTMLElement, tela = 0, doHero = false) {
+  // A função que o cartão usa para abrir o detalhe (a única).
+  function abrir(slug: string, el: HTMLElement) {
     voltarPara.current = el
-    setAberto({ atual: slug, origem: doHero ? null : slug, tela })
+    setAberto({ atual: slug, origem: slug, tela: 0 })
+  }
+
+  // Prévia do print do hero: outro estado, porque é outra janela.
+  const [previa, setPrevia] = useState<PrintHero | null>(null)
+  const printClicado = useRef<HTMLElement | null>(null)
+
+  function abrirPrevia(p: PrintHero, el: HTMLElement) {
+    printClicado.current = el
+    setPrevia(p)
+  }
+
+  // "Ir ao projeto": a prévia já fechou. Rola até o cartão e, quando a
+  // rolagem acaba, clica nele: o mesmo caminho de quem clica no cartão
+  // (o cartão endireita e chama abrir()), sem repetir lógica aqui.
+  async function irAoProjeto(slug: string) {
+    await esperarQuadros(2)
+    const cartao = await rolarAteCartao(slug)
+    cartao?.click()
   }
 
   return (
@@ -53,9 +83,9 @@ export function Sistemas() {
         {/* Desktop e celular têm heroes diferentes (outra estrutura, outro
             aparelho): o JS escolhe qual montar, em vez de esconder um com CSS. */}
         {desktop ? (
-          <HeroMac reduzido={reduzido} onAbrir={(slug, tela, el) => abrir(slug, el, tela, true)} />
+          <HeroMac reduzido={reduzido} onAbrirPrevia={abrirPrevia} />
         ) : (
-          <HeroIPhone reduzido={reduzido} onAbrir={(slug, tela, el) => abrir(slug, el, tela, true)} />
+          <HeroIPhone reduzido={reduzido} onAbrirPrevia={abrirPrevia} />
         )}
         <ProjetosGrade origemAberta={aberto?.origem ?? null} onAbrir={(slug, el) => abrir(slug, el)} />
         <Contact variant="pagina" />
@@ -70,10 +100,9 @@ export function Sistemas() {
             <ModalSistema
               key="modal"
               atual={aberto.atual}
-              origem={aberto.origem ?? aberto.atual}
+              origem={aberto.origem}
               telaInicial={aberto.tela}
-              // aberto pelo hero: não há cartão para crescer, então só fade
-              reduzido={reduzido || aberto.origem === null}
+              reduzido={reduzido}
               onTrocar={(slug) => setAberto({ ...aberto, atual: slug, tela: 0 })}
               onFechar={() => setAberto(null)}
               devolverFoco={() => voltarPara.current?.focus()}
@@ -88,6 +117,14 @@ export function Sistemas() {
           devolverFoco={() => voltarPara.current?.focus()}
         />
       )}
+
+      <PreviaPrint
+        print={previa}
+        celular={!desktop}
+        onFechar={() => setPrevia(null)}
+        onIrAoProjeto={(slug) => void irAoProjeto(slug)}
+        devolverFoco={() => printClicado.current?.focus()}
+      />
 
       <SistemasNav />
       <BackButton />

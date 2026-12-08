@@ -46,7 +46,8 @@ export function ProjetosGrade({ origemAberta, onAbrir }: ProjetosGradeProps) {
             className={cn('mt-8 grid gap-5 md:mt-14 md:gap-8', sistemas.length > 1 && 'md:grid-cols-2')}
           >
             {sistemas.map((sistema) => (
-              <li key={sistema.slug}>
+              // data-sistema: o "Ir ao projeto" da prévia acha o cartão por aqui
+              <li key={sistema.slug} data-sistema={sistema.slug}>
                 <CartaoSistema
                   ref={(el) => {
                     if (el) botoes.current.set(sistema.slug, el)

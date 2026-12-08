@@ -44,7 +44,7 @@ const ROLAGEM_MAC = {
 const J_MAXIMO = Math.max(...printsHeroDesktop.map((p) => p.j))
 
 interface HeroMacProps {
-  onAbrir: (slug: string, tela: number, el: HTMLElement) => void
+  onAbrirPrevia: (print: PrintHero, el: HTMLElement) => void // abre a prévia do print
   reduzido: boolean // "reduzir animações": estado final, sem reagir à rolagem
 }
 
@@ -59,9 +59,9 @@ const sombra = (k: number) =>
   `0 ${8 + 10 * k}px ${20 + 20 * k}px rgb(43 43 46 / ${0.1 + 0.04 * k})`
 
 // "Abrir Audota: perfil do cão"
-const rotuloPrint = (p: PrintHero) => `Abrir ${buscarSistema(p.sistema)?.nome ?? p.sistema}: ${p.rotulo}`
+const rotuloPrint = (p: PrintHero) => `Ver print do ${buscarSistema(p.sistema)?.nome ?? p.sistema}: ${p.rotulo}`
 
-export function HeroMac({ onAbrir, reduzido }: HeroMacProps) {
+export function HeroMac({ onAbrirPrevia, reduzido }: HeroMacProps) {
   // Refs = "ponteiros" para os elementos do DOM. Mudar um ref NÃO faz o
   // React redesenhar; é por eles que o JS escreve as variáveis CSS.
   const hero = useRef<HTMLElement>(null)
@@ -213,7 +213,7 @@ export function HeroMac({ onAbrir, reduzido }: HeroMacProps) {
           type="button"
           aria-haspopup="dialog"
           aria-label={rotuloPrint(p)}
-          onClick={(e) => onAbrir(p.sistema, p.tela ?? 0, e.currentTarget)}
+          onClick={(e) => onAbrirPrevia(p, e.currentTarget)}
           className="mac-print"
           // Variáveis CSS no style: o TypeScript não conhece "--rot",
           // por isso o "as CSSProperties" (dizemos: confie, é CSS válido).

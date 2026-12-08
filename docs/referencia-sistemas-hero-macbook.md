@@ -52,7 +52,7 @@ Todos são telas de computador 16:10 (`aspect-ratio: 16/10`). Posições em % do
 | P5 | Audota · Cadastro de adoção | left 13%, top 58%, width 16% | −2° | 0 | .92 | .90 | −.10 | 2 |
 
 - Cartão: `border-radius 12px; border 1px --line; background --off`. Sombra por k: `0 (8+10k)px (20+20k)px rgba(43,43,46, .10+.04k)`.
-- Cada print é `<button type="button" aria-label="Abrir Audota: perfil do cão">` e abre o detalhe do sistema correspondente (modal no desktop).
+- Cada print é `<button type="button" aria-label="Ver print do Audota: perfil do cão">` e abre a **prévia do print** (seção 2.1), não o detalhe direto.
 - Hover (só `(hover:hover) and (pointer:fine)`) e foco: o cartão interno faz `translateY(-6px) rotate(−rotação) scale(1.04)` em .3s na curva padrão. Foco: `outline 3px --red; offset 4px`.
 - **Trajeto:** o botão recebe `transform: translate(var(--tx), var(--ty)) rotate(var(--rr)) scale(var(--s)); opacity: var(--o)`. Com `u` (0 = dentro da tela, 1 = no lugar):
   - `A = origem − centro final` (vetor até o centro da tela), `len = |A|`, normal `n = (−Ay, Ax)/len`, controle `C = A/2 + n · b · len` (Bézier quadrática).
@@ -100,6 +100,22 @@ Com `s = max(window.scrollY, 0)` (o "quique" do iOS dá valor negativo) e `smoot
   - iPhone some 280–400px: opacidade, desfoque e translateY como o Mac.
 - Toque num print abre a **folha** do sistema (seção 4).
 
+## 2.1 Prévia do print (`PreviaPrint.tsx`, desktop e celular)
+- **Fundo** igual ao do modal: `rgba(255,255,255,.3)` + `backdrop-filter: blur(8px)`.
+- **Cartão** centralizado: `max-width: min(880px, 92vw)`, raio 24px, fundo branco, borda `--line`, sombra `0 24px 60px rgba(43,43,46,.12)`, padding 16px.
+- **Print** ampliado, raio 12px: 16:9 no desktop; no celular, o print de celular inteiro, sem corte, com altura máxima de 60svh.
+- **Linha de baixo**: "Print do **{sistema}** · {tela}" (15px, `--mute`, nome em Heavy `--ink`; é o título do diálogo) e, à direita, "Ir ao projeto →" (vermelho, texto branco, min-height 48px, raio 999px, Heavy 15px). No celular o botão vai embaixo, com largura total.
+- **X** 44 × 44 no canto. Fecha com X, Esc e clique no fundo; no celular, também com o voltar (`pushState({ previa: true }, '')` + `popstate`, como a folha).
+- **Foco**: vai para "Ir ao projeto" ao abrir e fica preso na prévia; ao fechar, volta para o print clicado (menos quando a prévia fecha pelo "Ir ao projeto": aí o foco segue para o modal/folha).
+- **Entrada**: fade + `scale(.96 → 1)` em .3s na curva padrão; movimento reduzido: só fade de .2s. Sem animação de saída: a página pode rolar logo em seguida.
+- **"Ir ao projeto"**:
+  1. fecha a prévia (no celular, espera o `popstate` do `history.back()`, que restaura a rolagem salva na entrada; rolar antes brigaria com essa restauração);
+  2. espera 2 quadros (o React tira a prévia e a trava de rolagem do Radix);
+  3. rola a página até o cartão daquele sistema na seção Projetos, com 120px de folga no topo (suave; instantâneo com movimento reduzido). No celular, rola também a fileira até o cartão (as duas rolagens ao mesmo tempo);
+  4. espera o fim das rolagens (`scrollend`; sem ele no navegador, 700ms de reserva) e **clica no cartão**: abre o detalhe pelo mesmo caminho de um clique de verdade (modal com morph no desktop, folha no celular).
+- Enquanto a página rola, a cena do hero ao rolar acontece normalmente.
+- Por que esperar o fim: o morph do modal mede onde o cartão está no instante em que abre. No meio da rolagem, o cartão ainda está em movimento e o modal cresceria de um lugar errado.
+
 ## 3. Movimento reduzido (`prefers-reduced-motion: reduce`)
 Estado final direto: tampa 47°, tela acesa, título no lugar, prints no lugar com a rotação final, sem entrada e **sem nenhuma reação à rolagem**.
 
@@ -129,4 +145,4 @@ Substitui o modal em tela cheia **só no celular**. O desktop continua com o mod
 - Movimento reduzido: a folha aparece/some com fade de .2s, sem subir.
 
 ## 6. Dados
-Os prints do hero e os cartões usam o mesmo array de sistemas. **O Audota precisa existir no array**, porque 3 prints do hero são dele e o clique precisa abrir o detalhe certo. Cada print do hero aponta para `{ slugDoSistema, indiceDaTela }`, abrindo o detalhe já naquela imagem, se existir.
+Os prints do hero e os cartões usam o mesmo array de sistemas. **O Audota precisa existir no array**, porque 3 prints do hero são dele e o clique precisa abrir o detalhe certo. Cada print do hero aponta para `{ slugDoSistema, indiceDaTela }`: a prévia mostra o sistema e a tela; o detalhe abre pelo cartão, como num clique nele.
