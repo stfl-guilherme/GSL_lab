@@ -1,15 +1,16 @@
 import { useRef, type CSSProperties } from 'react'
 import { buscarSistema, printsHeroCelular, telaIPhone, type PrintHero } from '@/data/sistemas'
 import { useCenaAnimada } from '@/hooks/useCenaAnimada'
-import { arco, clamp, ease, juntar, type Vetor } from '@/lib/animacao'
+import { arco, clamp, ease, esmaecer, juntar, progressoRolagem, telaRolagem, voltaPrint, type Vetor } from '@/lib/animacao'
 import { ID_HERO } from './ids'
 
 // ---------------------------------------------------------------
 // Hero da página Sistemas no CELULAR: um iPhone simples, 2 prints que
-// saem da tela dele e o título embaixo. SEM pin: o hero rola normal.
+// saem da tela dele e o título embaixo. O hero rola normal com a página.
 // Referência: docs/referencia-sistemas-hero-macbook.md (seção 2).
 // O mesmo motor do desktop (useCenaAnimada) e a mesma ideia: o CSS
 // (classes .iph-*) tem o estado final; o JS escreve as variáveis.
+// A rolagem segue as mesmas regras do desktop, em pixels.
 // ---------------------------------------------------------------
 
 interface HeroIPhoneProps {
@@ -20,7 +21,6 @@ interface HeroIPhoneProps {
 interface Medidas {
   A: Vetor[]
   tdy: number
-  altura: number // altura do hero (676)
 }
 
 const sombra = (k: number) =>
@@ -33,7 +33,7 @@ export function HeroIPhone({ onAbrir, reduzido }: HeroIPhoneProps) {
   const aparelho = useRef<HTMLDivElement>(null)
   const origem = useRef<HTMLSpanElement>(null)
   const prints = useRef<(HTMLButtonElement | null)[]>([])
-  const medidas = useRef<Medidas>({ A: [], tdy: 0, altura: 1 })
+  const medidas = useRef<Medidas>({ A: [], tdy: 0 })
 
   function medir() {
     const h = hero.current
@@ -48,23 +48,24 @@ export function HeroIPhone({ onAbrir, reduzido }: HeroIPhoneProps) {
       el ? { x: o.x - (el.offsetLeft + el.offsetWidth / 2), y: o.y - (el.offsetTop + el.offsetHeight / 2) } : { x: 0, y: 0 },
     )
     const tdy = o.y - (tit.offsetTop + tit.offsetHeight / 2)
-    medidas.current = { A, tdy, altura: Math.max(1, h.offsetHeight) }
+    medidas.current = { A, tdy }
   }
 
   function desenhar(t: number) {
     const tit = titulo.current
     const ap = aparelho.current
     if (!tit || !ap) return
-    const { A, tdy, altura } = medidas.current
-    // Sem pin: P vai de 0 a 1 nos primeiros 60% da altura do hero
-    const P = clamp(window.scrollY / (altura * 0.6))
+    const { A, tdy } = medidas.current
+    const s = Math.max(window.scrollY, 0) // o "quique" do iOS dá valor negativo
+    const P = progressoRolagem(s)
+    const e = esmaecer(s)
 
-    ap.style.setProperty('--so', `${Math.min(clamp((t - 1.1) / 0.2), 1 - clamp((P - 0.68) / 0.07))}`)
+    // Tela: acende na entrada; apaga ao rolar (mesma regra da tela do MacBook)
+    ap.style.setProperty('--so', `${Math.min(clamp((t - 1.1) / 0.2), telaRolagem(P))}`)
 
-    const trEntrada = clamp((t - 1.2) / 0.8)
-    const trRolagem = 1 - clamp((P - 0.3) / 0.35)
-    const tr = Math.min(trEntrada, trRolagem)
-    tit.style.setProperty('--tp', `${Math.min(ease(trEntrada), trRolagem)}`)
+    // Título: só a entrada; ao rolar ele sobe com a página
+    const tr = clamp((t - 1.2) / 0.8)
+    tit.style.setProperty('--tp', `${ease(tr)}`)
     tit.style.setProperty('--to', `${clamp(tr / 0.25)}`)
     tit.style.setProperty('--tdy', `${tdy}px`)
 
@@ -73,14 +74,15 @@ export function HeroIPhone({ onAbrir, reduzido }: HeroIPhoneProps) {
       const a = A[i]
       if (!el || !a) return
       // sem acomodação no celular: ease simples
-      const u = juntar(ease((t - p.s) / p.d), 1 - clamp(P / 0.5))
+      const u = juntar(ease((t - p.s) / p.d), voltaPrint(P, p.j))
       const { x, y } = arco(a, p.b, u, true) // true: o arco sempre sobe
       el.style.setProperty('--tx', `${x}px`)
       el.style.setProperty('--ty', `${y}px`)
       el.style.setProperty('--rr', `${p.rot * u}deg`)
       el.style.setProperty('--s', `${0.3 + 0.7 * Math.min(1, u)}`)
       el.style.setProperty('--o', `${Math.min(1, 2.5 * u)}`)
-      el.inert = u <= 0.2
+      el.style.setProperty('--e', `${e}`)
+      el.inert = u <= 0.2 || e <= 0.05
     })
   }
 
@@ -89,7 +91,7 @@ export function HeroIPhone({ onAbrir, reduzido }: HeroIPhoneProps) {
     for (const v of ['--tp', '--to', '--tdy']) titulo.current?.style.removeProperty(v)
     for (const el of prints.current) {
       if (!el) continue
-      for (const v of ['--tx', '--ty', '--rr', '--s', '--o']) el.style.removeProperty(v)
+      for (const v of ['--tx', '--ty', '--rr', '--s', '--o', '--e']) el.style.removeProperty(v)
       el.inert = false
     }
   }

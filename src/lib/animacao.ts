@@ -77,6 +77,28 @@ export const settle = (x: number): number =>
 export const juntar = (entrada: number, rolagem: number): number =>
   rolagem >= 1 ? entrada : Math.min(entrada, rolagem)
 
+// ---------- Rolagem (igual à "Queda ao rolar" da página Design) ----------
+// A pessoa rola para continuar navegando, não para assistir: o hero sobe
+// com a página e a animação acontece por trás, medida em PIXELS rolados.
+
+/** Fim da animação ao rolar, em px: em 480px já sumiu tudo. */
+export const FIM_ROLAGEM = 480
+
+/** P: 0 no topo da página → 1 depois de rolar FIM_ROLAGEM px. */
+export const progressoRolagem = (s: number): number => clamp(s / FIM_ROLAGEM)
+
+/** Esmaecer dos prints: começa a sumir em 120px e some de vez em 480px. */
+export const esmaecer = (s: number): number => 1 - clamp((s - 120) / 360)
+
+/** Volta de um print para a tela: j = ordem (0 volta primeiro). 1 = no lugar. */
+export const voltaPrint = (P: number, j: number): number => 1 - smooth((P - j * 0.08) / 0.23)
+
+/** Tampa ao rolar: de 47° (aberta) a −90° (fechada) entre P .55 e .90. */
+export const tampaRolagem = (P: number): number => 47 - 137 * smooth((P - 0.55) / 0.35)
+
+/** Tela ao rolar: apaga entre P .55 e .67. */
+export const telaRolagem = (P: number): number => 1 - clamp((P - 0.55) / 0.12)
+
 export interface Vetor {
   x: number
   y: number

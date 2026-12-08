@@ -48,8 +48,7 @@ export function Sistemas() {
     // pb no celular: espaço para a barra fixa não cobrir o rodapé
     <div className="@container relative overflow-x-clip pb-[calc(96px+env(safe-area-inset-bottom))] md:pb-0">
       <SkipLink />
-      {/* No desktop o cabeçalho mora dentro do hero (fica preso junto com ele). */}
-      {!desktop && <Header variant="pagina" />}
+      <Header variant="pagina" />
       <main id="topo" tabIndex={-1} className="outline-none">
         {/* Desktop e celular têm heroes diferentes (outra estrutura, outro
             aparelho): o JS escolhe qual montar, em vez de esconder um com CSS. */}

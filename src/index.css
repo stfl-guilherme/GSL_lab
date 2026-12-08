@@ -238,12 +238,11 @@
      CSS no style dos elementos e elas ganham destas aqui:
        .mac-aparelho  --la (ângulo da tampa) · --lo (presença da tampa) · --so (tela acesa) · --hl (linha da dobradiça)
        .mac-titulo    --tp (crescimento) · --to (opacidade) · --tdy (distância até a tela)
-       .mac-print     --tx --ty (deslocamento) · --rr (rotação) · --s (escala) · --o (opacidade)
+       .mac-print     --tx --ty (deslocamento) · --rr (rotação) · --s (escala) · --o (opacidade do trajeto)
+                      · --e (esmaecer ao rolar: opacidade × desfoque)
+     Sem pin: o hero rola com a página (como o da página Design).
      O "var(--x, valor)" usa o valor depois da vírgula quando o JS não
      escreveu nada (movimento reduzido).                                */
-  .mac-pin   { height: var(--pin, 150vh); } /* --pin vem de ALTURA_PIN_VH (HeroMac.tsx) */
-  .mac-stick { position: sticky; top: 0; height: 100vh; }
-
   .mac-hero {
     position: relative;
     height: calc(100svh - 88px);
@@ -299,7 +298,9 @@
     border-radius: 12px;
     cursor: pointer;
     transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--rr, var(--rot))) scale(var(--s, 1));
-    opacity: var(--o, 1);
+    /* opacidade do trajeto × esmaecer; o desfoque cresce enquanto esmaece */
+    opacity: calc(var(--o, 1) * var(--e, 1));
+    filter: blur(calc((1 - var(--e, 1)) * 6px));
   }
   .mac-print:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 4px; }
 
@@ -588,8 +589,4 @@
      especificidade maior (classe + atributo) ganham da regra * acima. */
   .folha[data-state="open"],  .folha-fundo[data-state="open"]  { animation: fade-in .2s ease !important; }
   .folha[data-state="closed"], .folha-fundo[data-state="closed"] { animation: folha-some .2s ease forwards !important; }
-
-  /* Hero da página Sistemas: sem pin (o hero rola como qualquer seção) */
-  .mac-pin   { height: auto; }
-  .mac-stick { position: static; }
 }

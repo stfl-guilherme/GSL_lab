@@ -17,14 +17,13 @@ Tokens: `--red #C1290A` · `--gray #DCDBD8` · `--ink #2B2B2E` · `--mute #66655
 
 ### Estrutura
 ```
-div.pin   (height: 170vh)            ← trecho em que o hero fica preso
-  div.stick (position: sticky; top: 0; height: 100vh)
-    header (88px, logo 28px)
-    section.hero (height: 100svh − 88px; ~812px em 900)
-      h1 "Sistemas"
-      div.mac (MacBook: base + tampa + linha da dobradiça)
-      5 × button.print
+header (88px, logo 28px)              ← o de sempre, fora do hero
+section.hero (height: 100svh − 88px; ~812px em 900)
+  h1 "Sistemas"
+  div.mac (MacBook: base + tampa + linha da dobradiça)
+  5 × button.print
 ```
+**Sem pin**: o hero rola com a página, como o da página Design. A pessoa rola para continuar navegando, não para assistir; a animação acontece em segundo plano (ver "Ao rolar").
 O botão flutuante de voltar (esquerda) continua como já existe.
 
 ### Título
@@ -37,8 +36,9 @@ O botão flutuante de voltar (esquerda) continua como já existe.
   1. **BASE** (fixa): os paths de y ≥ 362.6 (o `#acadaf` da base, os 4 polígonos dos pés, o `#8f9091` do entalhe).
   2. **TAMPA** dentro de `div.lidw` (gira): `#a4a5a7`, `#222`, a moldura `#000`, o `rect` da tela (`fill: #000`) e a faixa `#1d1d1d`. Por cima, a **tela** (`div.mscr`, ver abaixo) e um terceiro SVG só com o notch (`#000`) + a câmera (`#080d4c`).
 - `div.lidw`: `transform-origin: 50% 90.7225%` (dobradiça, y 362.89/400), `transform: rotateX(var(--la))`. **Aberta: `--la: 47deg`. Fechada: `--la: -90deg`.**
+- **Tampa escondida perto de fechada**: abaixo de −50° a perspectiva amplia a borda solta da tampa (ela vem na direção da câmera) e a tela preta vira um bloco do tamanho da base. Por isso, em `div.lidw`: `opacity: var(--lo)` e `filter: blur((1 − --lo) · 6px)`, com `--lo = clamp((la + 60) / 20)` (0 até −60°, 1 a partir de −40°). Vale na abertura e no fechamento.
 - **Tela** `div.mscr`: `left 11.4646%; top 5.33%; width 77.1108%; height 80.9625%; border-radius 4.25px; overflow hidden; background --off; opacity var(--so)` (`--so` 0 = apagada, 1 = acesa). Conteúdo: print do JáNaCaixa (painel); depois, vídeo em loop. Um ponto `span.org` no centro dela marca a **origem dos prints**.
-- **Linha da dobradiça** `span.hinge` (tampa fechada): `left 56.5px; top 304.5px; 440 × 4px; border-radius 2px 2px 0 0; background #a4a5a7; opacity var(--hl)`. `--hl = 1 − clamp((la + 82) / 4)`: visível até −82°, some até −78°.
+- **Linha da dobradiça** `span.hinge` (tampa fechada): `left 56.5px; top 304.5px; 440 × 4px; border-radius 2px 2px 0 0; background #a4a5a7; opacity var(--hl)`. `--hl = 1 − --lo`: o contrário da tampa, no mesmo trecho (apaga entre −60° e −40°). Enquanto a tampa não aparece, só a linha aparece.
 
 ### Prints (desktop: 5 + o painel na tela do MacBook = 6)
 Todos são telas de computador 16:10 (`aspect-ratio: 16/10`). Posições em % do hero:
@@ -67,12 +67,14 @@ Função `ease` = a curva padrão. `settle(x)`: `x < .72 → 1.03 · ease(x/.72)
 - Título: `tp = ease(clamp((t − .6) / .8))`, `opacity = clamp(tr / .25)`. O título nasce no centro da tela: `transform: translateY(tdy · (1 − tp)) scale(.14 + .86 · tp)`, em que `tdy` = distância vertical entre o centro da tela e o centro do título.
 - Prints: `u = settle((t − s) / d)` de cada um.
 
-### Volta ao rolar (preso na tela)
-`P = clamp(scrollDentroDoPin / (alturaDoPin − alturaDoSticky))`, ou seja, 0 → 1 ao longo de 70vh.
-- Prints: `u = 1 − smooth((P − j · .08) / .23)` (voltam em ordem inversa; P1 primeiro).
-- Título: `tr = 1 − smooth((P − .35) / .30)`; `tp = tr`, `opacity = clamp(tr / .25)`.
-- Tampa: `la = 47 − 137 · smooth((P − .55) / .35)`; tela `so = 1 − clamp((P − .55) / .12)`.
-- Rolar para cima desfaz tudo. Se a página abrir já rolada (voltar, âncora), vá direto ao estado da rolagem, sem entrada.
+### Ao rolar (sem pin, em pixels, igual à "Queda ao rolar" da página Design)
+Com `s = max(window.scrollY, 0)` (o "quique" do iOS dá valor negativo):
+- Progresso: `P = clamp(s / 480)`.
+- Prints: `u = 1 − smooth((P − j · .08) / .23)` (voltam para a tela, em ordem inversa; P1 primeiro).
+- **Esmaecer** dos prints: `e = 1 − clamp((s − 120) / 360)` (começa a sumir em 120px, some em 480px). Opacidade final = `min(1, 2.5u) · e`; `filter: blur((1 − e) · 6px)`. Com `u ≤ .2` ou `e ≤ .05` o botão fica `inert`.
+- Título: **sem animação ao rolar**; só sobe com a página.
+- Tampa: `la = 47 − 137 · smooth((P − .55) / .35)`; tela `so = 1 − clamp((P − .55) / .12)`; `--lo`/`--hl` como acima. Ela fecha enquanto o hero sai da tela.
+- Durante a entrada, cada valor é o menor entre o da entrada e o da rolagem (a rolagem assume). Rolar para cima desfaz tudo. Se a página abrir já rolada (voltar, âncora), vai direto ao estado da rolagem, sem entrada.
 
 ---
 
@@ -86,11 +88,11 @@ Função `ease` = a curva padrão. `settle(x)`: `x < .72 → 1.03 · ease(x/.72)
   - Audota · Perfil do cão (celular): `left 268px; top 330px`, rot 2.5°, k 0, s 1.6, d .9
   - Trajeto: o mesmo arco, com `b = .16` e o lado escolhido para o arco subir (se `n.y > 0`, inverte `n`). Sem `settle`: `u = ease((t − s)/d)`.
 - Entrada: aparelho já no lugar (`la` fixo); tela `so = clamp((t − 1.1)/.2)`; título `tr = clamp((t − 1.2)/.8)`.
-- Volta ao rolar: `P = clamp(scrollY / (alturaDoHero · .6))`; prints `u = 1 − clamp(P/.5)`; título `tr = 1 − clamp((P − .3)/.35)`; tela `so = 1 − clamp((P − .68)/.07)`.
+- Ao rolar: **as mesmas regras do desktop** (seção "Ao rolar"): `P = clamp(s / 480)`, prints voltam e esmaecem, título sem animação, tela `so = 1 − clamp((P − .55) / .12)`.
 - Toque num print abre a **folha** do sistema (seção 4).
 
 ## 3. Movimento reduzido (`prefers-reduced-motion: reduce`)
-Estado final direto: tampa 47°, tela acesa, título no lugar, prints no lugar com a rotação final, **sem pin** (`.pin` com altura automática e `.stick` estático), sem entrada e sem volta.
+Estado final direto: tampa 47°, tela acesa, título no lugar, prints no lugar com a rotação final, sem entrada e **sem nenhuma reação à rolagem**.
 
 ---
 
