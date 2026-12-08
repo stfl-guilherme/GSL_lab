@@ -23,7 +23,7 @@ section.hero (height: 100svh − 88px; ~812px em 900)
   div.mac (MacBook: base + tampa + linha da dobradiça)
   5 × button.print
 ```
-**Sem pin**: o hero rola com a página, como o da página Design. A pessoa rola para continuar navegando, não para assistir; a animação acontece em segundo plano (ver "Ao rolar").
+**Sem pin**: o hero rola com a página. A pessoa rola para continuar navegando, não para assistir; a cena se desfaz em segundo plano (ver "Ao rolar").
 O botão flutuante de voltar (esquerda) continua como já existe.
 
 ### Título
@@ -56,7 +56,7 @@ Todos são telas de computador 16:10 (`aspect-ratio: 16/10`). Posições em % do
 - Hover (só `(hover:hover) and (pointer:fine)`) e foco: o cartão interno faz `translateY(-6px) rotate(−rotação) scale(1.04)` em .3s na curva padrão. Foco: `outline 3px --red; offset 4px`.
 - **Trajeto:** o botão recebe `transform: translate(var(--tx), var(--ty)) rotate(var(--rr)) scale(var(--s)); opacity: var(--o)`. Com `u` (0 = dentro da tela, 1 = no lugar):
   - `A = origem − centro final` (vetor até o centro da tela), `len = |A|`, normal `n = (−Ay, Ax)/len`, controle `C = A/2 + n · b · len` (Bézier quadrática).
-  - `tx,ty = (1−u)²·A + 2u(1−u)·C`; `rr = rot · u`; `s = .3 + .7 · min(1,u)`; `o = min(1, 2.5u)`.
+  - `tx,ty = (1−u)²·A + 2u(1−u)·C`; `rr = rot · u`; `s = .3 + .7 · min(1,u)`; `o = min(1, 2.5u)`, com `filter: blur((1 − o) · 4px)` (o print desfoca enquanto some na tela).
   - Com `u ≤ .2` o botão fica `inert` (sem foco nem clique).
   - **Meça com a tampa em 47°** (a origem muda quando a tampa gira).
 
@@ -67,14 +67,19 @@ Função `ease` = a curva padrão. `settle(x)`: `x < .72 → 1.03 · ease(x/.72)
 - Título: `tp = ease(clamp((t − .6) / .8))`, `opacity = clamp(tr / .25)`. O título nasce no centro da tela: `transform: translateY(tdy · (1 − tp)) scale(.14 + .86 · tp)`, em que `tdy` = distância vertical entre o centro da tela e o centro do título.
 - Prints: `u = settle((t − s) / d)` de cada um.
 
-### Ao rolar (sem pin, em pixels, igual à "Queda ao rolar" da página Design)
-Com `s = max(window.scrollY, 0)` (o "quique" do iOS dá valor negativo):
-- Progresso: `P = clamp(s / 480)`.
-- Prints: `u = 1 − smooth((P − j · .08) / .23)` (voltam para a tela, em ordem inversa; P1 primeiro).
-- **Esmaecer** dos prints: `e = 1 − clamp((s − 120) / 360)` (começa a sumir em 120px, some em 480px). Opacidade final = `min(1, 2.5u) · e`; `filter: blur((1 − e) · 6px)`. Com `u ≤ .2` ou `e ≤ .05` o botão fica `inert`.
-- Título: **sem animação ao rolar**; só sobe com a página.
-- Tampa: `la = 47 − 137 · smooth((P − .55) / .35)`; tela `so = 1 − clamp((P − .55) / .12)`; `--lo`/`--hl` como acima. Ela fecha enquanto o hero sai da tela.
-- Durante a entrada, cada valor é o menor entre o da entrada e o da rolagem (a rolagem assume). Rolar para cima desfaz tudo. Se a página abrir já rolada (voltar, âncora), vai direto ao estado da rolagem, sem entrada.
+### Ao rolar (sem pin, em pixels: uma cena só, de volta para dentro do Mac)
+Com `s = max(window.scrollY, 0)` (o "quique" do iOS dá valor negativo) e `smooth(x) = x²(3 − 2x)`, x limitado a 0–1. Os intervalos ficam numa constante nomeada (`ROLAGEM_MAC` em `HeroMac.tsx`), para ajustar sem mexer na lógica:
+
+| Etapa | Intervalo (px) | Regra |
+|---|---|---|
+| Prints voltam até entrar na tela | 0–260 | `u = 1 − smooth((s − j·30) / 140)` (ordem inversa pelo j; P1 primeiro). Opacidade e desfoque só do trajeto (`o = min(1, 2.5u)`, `blur((1 − o)·4px)`): o print some ao chegar. Com `u ≤ .2` o botão fica `inert`. |
+| Título volta para a tela | 120–340 | `tp = 1 − smooth((s − 120) / 220)`; o mesmo `translateY(tdy·(1 − tp)) scale(.14 + .86·tp)` da entrada, `blur((1 − tp)·4px)`, opacidade `clamp(tp / .25)` (cai no último quarto). |
+| Tela apaga | 300–360 | `so = 1 − clamp((s − 300) / 60)` |
+| Tampa fecha | 300–460 | `la = 47 − 137 · smooth((s − 300) / 160)`, com `--lo`/`--hl` como acima (a tampa desfoca e some entre −40° e −60°). |
+| O Mac fechado some | 420–560 | No `.mac` inteiro (base + linha): `opacity = 1 − smooth((s − 420) / 140)`, `blur((1 − opacity)·6px)`, `translateY((1 − opacity)·24px)`. Assim não sobra a faixa cinza solta antes da seção Projetos. |
+
+- A origem dos prints e do título é o centro da tela do Mac, que rola junto com o hero: eles acompanham a tela.
+- Durante a entrada, cada valor é o menor entre o da entrada e o da rolagem (a rolagem assume). Rolar para cima desfaz tudo na ordem inversa. Se a página abrir já rolada (voltar, âncora), vai direto ao estado da rolagem, sem entrada.
 
 ---
 
@@ -88,7 +93,11 @@ Com `s = max(window.scrollY, 0)` (o "quique" do iOS dá valor negativo):
   - Audota · Perfil do cão (celular): `left 268px; top 330px`, rot 2.5°, k 0, s 1.6, d .9
   - Trajeto: o mesmo arco, com `b = .16` e o lado escolhido para o arco subir (se `n.y > 0`, inverte `n`). Sem `settle`: `u = ease((t − s)/d)`.
 - Entrada: aparelho já no lugar (`la` fixo); tela `so = clamp((t − 1.1)/.2)`; título `tr = clamp((t − 1.2)/.8)`.
-- Ao rolar: **as mesmas regras do desktop** (seção "Ao rolar"): `P = clamp(s / 480)`, prints voltam e esmaecem, título sem animação, tela `so = 1 − clamp((P − .55) / .12)`.
+- Ao rolar: **a mesma cena do desktop, sem tampa** (constante `ROLAGEM_IPHONE` em `HeroIPhone.tsx`):
+  - prints 0–200px: `u = 1 − smooth(s / 200)` (os dois juntos);
+  - título 80–260px: `tp = 1 − smooth((s − 80) / 180)`, com o mesmo transform, desfoque e opacidade do desktop;
+  - tela apaga 240–280px: `so = 1 − clamp((s − 240) / 40)`;
+  - iPhone some 280–400px: opacidade, desfoque e translateY como o Mac.
 - Toque num print abre a **folha** do sistema (seção 4).
 
 ## 3. Movimento reduzido (`prefers-reduced-motion: reduce`)

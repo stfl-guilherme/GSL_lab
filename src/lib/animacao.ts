@@ -77,27 +77,33 @@ export const settle = (x: number): number =>
 export const juntar = (entrada: number, rolagem: number): number =>
   rolagem >= 1 ? entrada : Math.min(entrada, rolagem)
 
-// ---------- Rolagem (igual à "Queda ao rolar" da página Design) ----------
-// A pessoa rola para continuar navegando, não para assistir: o hero sobe
-// com a página e a animação acontece por trás, medida em PIXELS rolados.
+// ---------- Rolagem ----------
+// Sem pin: a página rola normal e a cena acontece por trás, medida em
+// PIXELS rolados (s = window.scrollY). Cada etapa tem um intervalo
+// [início, fim] em px; os valores ficam nos heroes (ROLAGEM_MAC e
+// ROLAGEM_IPHONE), estas funções só fazem a conta.
 
-/** Fim da animação ao rolar, em px: em 480px já sumiu tudo. */
-export const FIM_ROLAGEM = 480
+/** Intervalo de rolagem em px: [onde começa, onde termina]. */
+export type Intervalo = readonly [number, number]
 
-/** P: 0 no topo da página → 1 depois de rolar FIM_ROLAGEM px. */
-export const progressoRolagem = (s: number): number => clamp(s / FIM_ROLAGEM)
+/** Progresso suave dentro do intervalo: 0 antes do início → 1 depois do fim. */
+export const trecho = ([inicio, fim]: Intervalo, s: number): number => smooth((s - inicio) / (fim - inicio))
 
-/** Esmaecer dos prints: começa a sumir em 120px e some de vez em 480px. */
-export const esmaecer = (s: number): number => 1 - clamp((s - 120) / 360)
+/** Igual ao trecho, mas linear (sem suavizar as pontas). */
+export const trechoLinear = ([inicio, fim]: Intervalo, s: number): number => clamp((s - inicio) / (fim - inicio))
 
-/** Volta de um print para a tela: j = ordem (0 volta primeiro). 1 = no lugar. */
-export const voltaPrint = (P: number, j: number): number => 1 - smooth((P - j * 0.08) / 0.23)
-
-/** Tampa ao rolar: de 47° (aberta) a −90° (fechada) entre P .55 e .90. */
-export const tampaRolagem = (P: number): number => 47 - 137 * smooth((P - 0.55) / 0.35)
-
-/** Tela ao rolar: apaga entre P .55 e .67. */
-export const telaRolagem = (P: number): number => 1 - clamp((P - 0.55) / 0.12)
+/**
+ * Volta de um print para a tela ao rolar (1 = no lugar, 0 = dentro da tela).
+ * Os prints saem em ordem pelo j: cada um começa `atraso` px depois do
+ * anterior, e todos terminam até o fim do intervalo. A duração de cada um
+ * é o que sobra: (fim − início) − atraso · jMaximo.
+ */
+export function voltaPrint(intervalo: Intervalo, atraso: number, j: number, jMaximo: number, s: number): number {
+  const [inicio, fim] = intervalo
+  const duracao = fim - inicio - atraso * jMaximo
+  const comeco = inicio + j * atraso
+  return 1 - trecho([comeco, comeco + duracao], s)
+}
 
 export interface Vetor {
   x: number

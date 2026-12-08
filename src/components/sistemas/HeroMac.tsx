@@ -6,13 +6,12 @@ import {
   arco,
   clamp,
   ease,
-  esmaecer,
   juntar,
-  progressoRolagem,
   settle,
-  tampaRolagem,
-  telaRolagem,
+  trecho,
+  trechoLinear,
   voltaPrint,
+  type Intervalo,
   type Vetor,
 } from '@/lib/animacao'
 import { ID_HERO } from './ids'
@@ -25,9 +24,24 @@ import { ID_HERO } from './ids'
 // tampa a 47°, tela acesa, título e prints no lugar. É isso que aparece
 // com "reduzir animações".
 //
-// Ao rolar, o hero sobe com a página (sem pin, como na página Design):
-// enquanto ele sai da tela, os prints voltam e esmaecem e a tampa fecha.
+// Ao rolar, o hero sobe com a página (sem pin) e a cena se desfaz por
+// trás, como uma só: prints e título voltam para dentro da tela, a tela
+// apaga, a tampa fecha e o Mac fechado some.
 // ---------------------------------------------------------------
+
+// Quando cada etapa acontece, em PIXELS rolados (s = window.scrollY),
+// como [início, fim]. Para ajustar o ritmo, mexa só aqui.
+const ROLAGEM_MAC = {
+  prints: [0, 260], // os prints voltam para dentro da tela, um depois do outro (pelo j)
+  atrasoPrint: 30, // px entre o início de um print e o do próximo
+  titulo: [120, 340], // "Sistemas" volta para dentro da tela
+  tela: [300, 360], // a tela apaga
+  tampa: [300, 460], // a tampa fecha (47° → −90°)
+  sumir: [420, 560], // o Mac fechado some: esmaece, desfoca e desce 24px
+} as const satisfies Record<string, Intervalo | number>
+
+// Maior j dos prints: com ele, voltaPrint calcula a duração de cada um.
+const J_MAXIMO = Math.max(...printsHeroDesktop.map((p) => p.j))
 
 interface HeroMacProps {
   onAbrir: (slug: string, tela: number, el: HTMLElement) => void
@@ -68,11 +82,15 @@ export function HeroMac({ onAbrir, reduzido }: HeroMacProps) {
     // A origem (centro da tela) muda de lugar quando a tampa gira: medimos
     // SEMPRE com a tampa a 47°. Trocamos --la por um instante, lemos, e
     // devolvemos o valor (tudo no mesmo quadro: nada disso é pintado).
+    // O mesmo vale para o --mo (o Mac some descendo 24px): medimos com ele em 1.
     const laAntes = mac.style.getPropertyValue('--la')
+    const moAntes = mac.style.getPropertyValue('--mo')
     mac.style.setProperty('--la', '47deg')
+    mac.style.setProperty('--mo', '1')
     const caixaHero = h.getBoundingClientRect()
     const caixaOrg = org.getBoundingClientRect()
     mac.style.setProperty('--la', laAntes)
+    mac.style.setProperty('--mo', moAntes)
     const o: Vetor = { x: caixaOrg.left - caixaHero.left, y: caixaOrg.top - caixaHero.top }
 
     // Lugar FINAL de cada print: offsetLeft/Top ignoram transform (é a
@@ -91,14 +109,16 @@ export function HeroMac({ onAbrir, reduzido }: HeroMacProps) {
     const tit = titulo.current
     if (!mac || !tit) return
     const { A, tdy } = medidas.current
+    const R = ROLAGEM_MAC
     // s = pixels rolados (o "quique" do iOS dá valor negativo: vira 0)
     const s = Math.max(window.scrollY, 0)
-    const P = progressoRolagem(s) // 0 → 1 nos primeiros 480px
-    const e = esmaecer(s) // 1 → 0 entre 120px e 480px
 
-    // Tampa: abre de −90° a 47° na entrada; fecha enquanto o hero sai.
-    const la = Math.min(-90 + 137 * ease(t / 0.9), tampaRolagem(P))
-    const so = Math.min(clamp((t - 0.5) / 0.25), telaRolagem(P))
+    // Cada valor tem duas fontes: a entrada (ao carregar) e a rolagem.
+    // Vale o menor: assim a rolagem assume se a pessoa rolar no meio da entrada.
+
+    // Tampa: abre de −90° a 47° na entrada; fecha ao rolar.
+    const la = Math.min(-90 + 137 * ease(t / 0.9), 47 - 137 * trecho(R.tampa, s))
+    const so = Math.min(clamp((t - 0.5) / 0.25), 1 - trechoLinear(R.tela, s))
     mac.style.setProperty('--la', `${la}deg`)
     mac.style.setProperty('--so', `${so}`)
     // Abaixo de −50° a tampa vira um "bloco" preto do tamanho da base
@@ -109,40 +129,44 @@ export function HeroMac({ onAbrir, reduzido }: HeroMacProps) {
     const lo = clamp((la + 60) / 20) // 0 até −60°, 1 a partir de −40°
     mac.style.setProperty('--lo', `${lo}`)
     mac.style.setProperty('--hl', `${1 - lo}`)
+    // O Mac inteiro (base + linha) some depois de fechado
+    mac.style.setProperty('--mo', `${1 - trecho(R.sumir, s)}`)
 
-    // Título: só a entrada (nasce da tela). Ao rolar ele não anima: sobe
-    // com a página, como o título da página Design.
-    const tr = clamp((t - 0.6) / 0.8)
-    tit.style.setProperty('--tp', `${ease(tr)}`)
-    tit.style.setProperty('--to', `${clamp(tr / 0.25)}`)
+    // Título: nasce da tela na entrada e volta para ela ao rolar, com o
+    // mesmo translateY + scale. Ao rolar, também desfoca (--tb).
+    const trEntrada = clamp((t - 0.6) / 0.8)
+    const tpRolagem = 1 - trecho(R.titulo, s)
+    tit.style.setProperty('--tp', `${Math.min(ease(trEntrada), tpRolagem)}`)
+    tit.style.setProperty('--to', `${Math.min(clamp(trEntrada / 0.25), clamp(tpRolagem / 0.25))}`)
+    tit.style.setProperty('--tb', `${1 - tpRolagem}`)
     tit.style.setProperty('--tdy', `${tdy}px`)
 
-    // Prints: u = 0 dentro da tela, 1 no lugar. Ao rolar, voltam para a
-    // tela (ordem inversa) e esmaecem (--e: opacidade + desfoque).
+    // Prints: u = 0 dentro da tela, 1 no lugar. Ao rolar, voltam até
+    // entrar na tela; a opacidade vem só do trajeto (somem ao chegar).
+    // A origem é o centro da tela do Mac, que rola junto com o hero.
     printsHeroDesktop.forEach((p, i) => {
       const el = prints.current[i]
       const a = A[i]
       if (!el || !a) return
-      const u = juntar(settle((t - p.s) / p.d), voltaPrint(P, p.j))
+      const u = juntar(settle((t - p.s) / p.d), voltaPrint(R.prints, R.atrasoPrint, p.j, J_MAXIMO, s))
       const { x, y } = arco(a, p.b, u)
       el.style.setProperty('--tx', `${x}px`)
       el.style.setProperty('--ty', `${y}px`)
       el.style.setProperty('--rr', `${p.rot * u}deg`)
       el.style.setProperty('--s', `${0.3 + 0.7 * Math.min(1, u)}`)
       el.style.setProperty('--o', `${Math.min(1, 2.5 * u)}`)
-      el.style.setProperty('--e', `${e}`)
-      // quase dentro da tela ou quase apagado: inert tira do Tab e do clique
-      el.inert = u <= 0.2 || e <= 0.05
+      // quase dentro da tela: inert tira do Tab e do clique
+      el.inert = u <= 0.2
     })
   }
 
   // ---------- limpar: volta ao CSS puro (estado final) ----------
   function limpar() {
-    for (const v of ['--la', '--so', '--hl', '--lo']) aparelho.current?.style.removeProperty(v)
-    for (const v of ['--tp', '--to', '--tdy']) titulo.current?.style.removeProperty(v)
+    for (const v of ['--la', '--so', '--hl', '--lo', '--mo']) aparelho.current?.style.removeProperty(v)
+    for (const v of ['--tp', '--to', '--tb', '--tdy']) titulo.current?.style.removeProperty(v)
     for (const el of prints.current) {
       if (!el) continue
-      for (const v of ['--tx', '--ty', '--rr', '--s', '--o', '--e']) el.style.removeProperty(v)
+      for (const v of ['--tx', '--ty', '--rr', '--s', '--o']) el.style.removeProperty(v)
       el.inert = false
     }
   }

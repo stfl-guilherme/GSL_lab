@@ -237,10 +237,10 @@
      a entrada e a volta ao rolar, o JS (HeroMac.tsx) escreve variáveis
      CSS no style dos elementos e elas ganham destas aqui:
        .mac-aparelho  --la (ângulo da tampa) · --lo (presença da tampa) · --so (tela acesa) · --hl (linha da dobradiça)
-       .mac-titulo    --tp (crescimento) · --to (opacidade) · --tdy (distância até a tela)
-       .mac-print     --tx --ty (deslocamento) · --rr (rotação) · --s (escala) · --o (opacidade do trajeto)
-                      · --e (esmaecer ao rolar: opacidade × desfoque)
-     Sem pin: o hero rola com a página (como o da página Design).
+                      · --mo (presença do Mac inteiro: some no fim da rolagem)
+       .mac-titulo    --tp (crescimento) · --to (opacidade) · --tb (desfoque ao rolar) · --tdy (distância até a tela)
+       .mac-print     --tx --ty (deslocamento) · --rr (rotação) · --s (escala) · --o (opacidade + desfoque)
+     Sem pin: o hero rola com a página.
      O "var(--x, valor)" usa o valor depois da vírgula quando o JS não
      escreveu nada (movimento reduzido).                                */
   .mac-hero {
@@ -264,6 +264,7 @@
     /* nasce no centro da tela do MacBook: sobe --tdy e cresce de 14% a 100% */
     transform: translateY(calc(var(--tdy, 0px) * (1 - var(--tp, 1)))) scale(calc(.14 + .86 * var(--tp, 1)));
     opacity: var(--to, 1);
+    filter: blur(calc(var(--tb, 0) * 4px));
   }
 
   /* MacBook (SVG 650 × 400) na escala .85 */
@@ -277,6 +278,10 @@
     /* câmera na altura da dobradiça: em −90° a tampa fica de perfil */
     perspective: 2000px;
     perspective-origin: 50% 90.7225%;
+    /* some no fim da rolagem (--mo: 1 → 0): esmaece, desfoca e desce */
+    opacity: var(--mo, 1);
+    filter: blur(calc((1 - var(--mo, 1)) * 6px));
+    translate: 0 calc((1 - var(--mo, 1)) * 24px);
   }
   .mac-dobradica {
     position: absolute;
@@ -298,9 +303,9 @@
     border-radius: 12px;
     cursor: pointer;
     transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--rr, var(--rot))) scale(var(--s, 1));
-    /* opacidade do trajeto × esmaecer; o desfoque cresce enquanto esmaece */
-    opacity: calc(var(--o, 1) * var(--e, 1));
-    filter: blur(calc((1 - var(--e, 1)) * 6px));
+    /* a opacidade vem do trajeto; desfoca enquanto some na tela */
+    opacity: var(--o, 1);
+    filter: blur(calc((1 - var(--o, 1)) * 4px));
   }
   .mac-print:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 4px; }
 
@@ -338,6 +343,10 @@
     top: 160px;
     width: 193px;
     height: 400px;
+    /* some no fim da rolagem, como o Mac */
+    opacity: var(--mo, 1);
+    filter: blur(calc((1 - var(--mo, 1)) * 6px));
+    translate: 0 calc((1 - var(--mo, 1)) * 24px);
   }
   .iph-tela {
     position: absolute;
