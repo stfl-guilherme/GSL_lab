@@ -1,12 +1,13 @@
-import { Play } from 'lucide-react'
-import { linkDoVideo, type Video } from '@/data/videos'
+import { Film, Play } from 'lucide-react'
+import type { Video } from '@/data/videos'
 
 // Tamanho do player: ocupa a largura de quem o contém (no desktop, a
 // coluna de 315px da linha; no celular, a tela toda). A altura sai da
 // proporção 9:16.
 const moldura = 'relative block aspect-[9/16] w-full overflow-hidden rounded-[12px] bg-ink'
 
-// Por enquanto é uma CAPA ESTÁTICA que leva ao Instagram.
+// Por enquanto é uma CAPA ESTÁTICA. Com instagramUrl, ela leva ao post;
+// sem ele, é só a imagem: sem play nem selo, para não prometer um vídeo.
 export function VideoPlayer({ video }: { video: Video }) {
   // TODO(futuro): quando houver o arquivo (video.src), este é o lugar do
   // player de verdade. Falta decidir autoplay ao entrar na tela, mudo,
@@ -15,12 +16,29 @@ export function VideoPlayer({ video }: { video: Video }) {
     return <video src={video.src} poster={video.poster} controls playsInline preload="none" className={`${moldura} object-cover`} />
   }
 
+  if (!video.instagramUrl) {
+    return (
+      <div className={moldura}>
+        {video.poster ? (
+          <img
+            src={video.poster}
+            alt={`Capa do vídeo ${video.titulo}`}
+            loading="lazy"
+            className="absolute inset-0 size-full object-cover"
+          />
+        ) : (
+          <Film aria-hidden="true" className="absolute top-1/2 left-1/2 size-9 -translate-1/2 text-white/40" />
+        )}
+      </div>
+    )
+  }
+
   return (
     // Tudo é UM link: não é um botão fingindo tocar vídeo, é um link que
     // abre o Instagram, e o leitor de tela anuncia exatamente isso.
     // "group": os filhos reagem ao hover do link (group-hover:…).
     <a
-      href={linkDoVideo(video)}
+      href={video.instagramUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Assistir ${video.titulo} no Instagram (abre em nova aba)`}

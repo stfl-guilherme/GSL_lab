@@ -7,7 +7,7 @@ import design2 from '@/assets/design-2.jpg'
 import design3 from '@/assets/design-3.jpg'
 import design4 from '@/assets/design-4.jpg'
 import { buscarSistema } from './sistemas'
-import { formatarVisualizacoes, temLink, videos } from './videos'
+import { formatarVisualizacoes, videos } from './videos'
 
 // ---------- Tipos ----------
 // Cada item tem um campo "kind" que diz o que ele é. O TypeScript usa esse
@@ -34,7 +34,7 @@ export interface ImageItem extends ItemBase {
 export interface VideoItem extends ItemBase {
   kind: 'video'
   thumbnail?: string // capa; sem ela aparece uma capa provisória
-  url?: string       // link do vídeo publicado; vazio = play sem link
+  url?: string       // link do vídeo publicado; sem ele, só a capa
 }
 
 export type PortfolioItem = SiteItem | ImageItem | VideoItem
@@ -99,7 +99,7 @@ export const folders: Folder[] = [
       name: v.titulo,
       detail: `${formatarVisualizacoes(v.visualizacoes)} visualizações`,
       thumbnail: v.poster,
-      url: temLink(v.instagramUrl) ? v.instagramUrl : '',
+      url: v.instagramUrl,
     })),
   },
 ]

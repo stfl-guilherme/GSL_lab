@@ -45,25 +45,30 @@ export function ProjetosGrade({ origemAberta, onAbrir }: ProjetosGradeProps) {
             id={ID_GRADE}
             className={cn('mt-8 grid gap-5 md:mt-14 md:gap-8', sistemas.length > 1 && 'md:grid-cols-2')}
           >
-            {sistemas.map((sistema) => (
-              // data-sistema: o "Ir ao projeto" da prévia acha o cartão por aqui
-              <li key={sistema.slug} data-sistema={sistema.slug}>
-                <CartaoSistema
-                  ref={(el) => {
-                    if (el) botoes.current.set(sistema.slug, el)
-                    else botoes.current.delete(sistema.slug)
-                  }}
-                  sistema={sistema}
-                  escondido={origemAberta === sistema.slug}
-                  morph={desktop && !reduzido} // no celular o modal não cresce do cartão
-                  inclina={desktop && comMouse && !reduzido}
-                  onAbrir={() => {
-                    const el = botoes.current.get(sistema.slug)
-                    if (el) onAbrir(sistema.slug, el)
-                  }}
-                />
-              </li>
-            ))}
+            {sistemas.map((sistema, i) => {
+              // Total ímpar: o último ficaria sozinho na linha, então ocupa as 2 colunas
+              const largo = sistemas.length > 1 && sistemas.length % 2 === 1 && i === sistemas.length - 1
+              return (
+                // data-sistema: o "Ir ao projeto" da prévia acha o cartão por aqui
+                <li key={sistema.slug} data-sistema={sistema.slug} className={cn(largo && 'md:col-span-2')}>
+                  <CartaoSistema
+                    ref={(el) => {
+                      if (el) botoes.current.set(sistema.slug, el)
+                      else botoes.current.delete(sistema.slug)
+                    }}
+                    sistema={sistema}
+                    largo={largo}
+                    escondido={origemAberta === sistema.slug}
+                    morph={desktop && !reduzido} // no celular o modal não cresce do cartão
+                    inclina={desktop && comMouse && !reduzido}
+                    onAbrir={() => {
+                      const el = botoes.current.get(sistema.slug)
+                      if (el) onAbrir(sistema.slug, el)
+                    }}
+                  />
+                </li>
+              )
+            })}
           </ul>
         )}
       </div>

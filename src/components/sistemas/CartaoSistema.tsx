@@ -2,12 +2,14 @@ import { Plus } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useRef, type MouseEvent, type Ref } from 'react'
 import type { Sistema } from '@/data/sistemas'
+import { cn } from '@/lib/utils'
 import { FECHAR, morphIds } from './morph'
 import { NomeSistema } from './NomeSistema'
 
 interface CartaoSistemaProps {
   ref?: Ref<HTMLButtonElement> // a grade guarda para devolver o foco ao fechar o modal
   sistema: Sistema
+  largo?: boolean // ocupa a linha inteira da grade: mais baixo em proporção (21:9)
   escondido: boolean // é o cartão de origem do modal aberto
   morph: boolean // false com "reduzir animações": sem morph
   inclina: boolean // inclinação 3D: só desktop com mouse e sem "reduzir animações"
@@ -16,7 +18,7 @@ interface CartaoSistemaProps {
 
 const limitar = (n: number) => Math.max(-6, Math.min(6, n))
 
-export function CartaoSistema({ ref, sistema, escondido, morph, inclina, onAbrir }: CartaoSistemaProps) {
+export function CartaoSistema({ ref, sistema, largo = false, escondido, morph, inclina, onAbrir }: CartaoSistemaProps) {
   const ids = morphIds(sistema.slug)
 
   // ---------- Inclinação 3D ----------
@@ -60,7 +62,10 @@ export function CartaoSistema({ ref, sistema, escondido, morph, inclina, onAbrir
       }}
       onMouseMove={aoMover}
       onMouseLeave={() => endireitar()}
-      className="group relative block aspect-[4/5] w-full cursor-pointer rounded-[24px] text-left focus-visible:outline-3 focus-visible:outline-offset-4 md:aspect-[16/10]"
+      className={cn(
+        'group relative block aspect-[4/5] w-full cursor-pointer rounded-[24px] text-left focus-visible:outline-3 focus-visible:outline-offset-4',
+        largo ? 'md:aspect-[21/9]' : 'md:aspect-[16/10]',
+      )}
       // aberto no modal: o cartão vira um "buraco" do mesmo tamanho
       style={{ visibility: escondido ? 'hidden' : undefined }}
     >

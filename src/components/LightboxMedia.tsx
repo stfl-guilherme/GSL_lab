@@ -25,33 +25,28 @@ export function LightboxMedia({ item }: { item: PortfolioItem }) {
     )
   }
 
-  // vídeo: capa vertical 9:16 com o botão de play por cima
+  // vídeo: capa vertical 9:16 com o botão de play por cima (se houver link)
   return (
     <div className="relative aspect-[9/16] w-[min(calc(min(72vh,640px)*9/16),calc(92vw-24px))] overflow-hidden rounded-[10px] bg-ink">
       {item.thumbnail && <img src={item.thumbnail} alt="" className="block size-full object-cover" />}
 
-      {/* Com "url" no portfolio.ts: o play abre o vídeo em nova aba.
-          Sem "url": é só um enfeite, por isso fica escondido do leitor de tela. */}
-      {item.url ? (
-        <a
-          href={item.url}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`Assistir ${item.name} (abre em nova aba)`}
-          className={playClass}
-        >
-          <Icon name="play" size={28} className="fill-current" />
-        </a>
-      ) : (
-        <span aria-hidden="true" className={playClass}>
-          <Icon name="play" size={28} className="fill-current" />
-        </span>
+      {/* Play e barra de progresso só com "url": sem link não há o que tocar */}
+      {item.url && (
+        <>
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Assistir ${item.name} (abre em nova aba)`}
+            className={playClass}
+          >
+            <Icon name="play" size={28} className="fill-current" />
+          </a>
+          <span aria-hidden="true" className="absolute inset-x-3.5 bottom-4 h-[3px] rounded-full bg-white/35">
+            <span className="block h-full w-[12%] rounded-full bg-brand" />
+          </span>
+        </>
       )}
-
-      {/* barra de progresso decorativa */}
-      <span aria-hidden="true" className="absolute inset-x-3.5 bottom-4 h-[3px] rounded-full bg-white/35">
-        <span className="block h-full w-[12%] rounded-full bg-brand" />
-      </span>
     </div>
   )
 }

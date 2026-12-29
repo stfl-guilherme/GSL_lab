@@ -49,8 +49,7 @@ export interface Sistema {
 }
 
 // ---------- Sistemas ----------
-// TODO: os textos entre [colchetes] e os prints .svg são provisórios
-// (o JáNaCaixa já tem os prints reais).
+// TODO: os prints .svg são provisórios.
 export const sistemas: Sistema[] = [
   {
     slug: 'ja-na-caixa',
@@ -64,17 +63,17 @@ export const sistemas: Sistema[] = [
       ],
     },
     resumo: 'Controle financeiro pessoal sem planilha.',
-    stack: ['React', 'TypeScript', 'Django', 'PostgreSQL'],
+    stack: ['React', 'TypeScript', 'Django', 'SQLite'],
     problema:
-      'Anotar gastos em planilha dá trabalho e quase ninguém mantém o hábito. [Revise: o problema com as suas palavras.]',
+      'Anotar gastos em planilha dá trabalho, e quase ninguém mantém o hábito.',
     oQueFaz: [
-      'Login real, com botão para entrar como usuário de demonstração.',
-      '[Função 2]',
-      '[Função 3]',
+      'Registra receitas e despesas por categoria e forma de pagamento.',
+      'Acompanha o limite mensal de cada categoria e avisa quando ele estoura.',
+      'Mostra o mês em gráficos, com dicas geradas por regras fixas.',
     ],
-    meuPapel: 'Projeto individual: banco de dados, API em Django e interface em React.',
-    demoUrl: 'https://[demo-ja-na-caixa]', // TODO: link da demo publicada
-    demoNota: 'A demo tem login de demonstração: não precisa criar conta.',
+    meuPapel:
+      'Projeto individual: defini o escopo e decidi a arquitetura. O código foi escrito com o Claude Code.',
+    // Sem demoUrl até a demo existir: sem ele, o botão não aparece.
     codigoUrl: 'https://github.com/stfl-guilherme/ja-na-caixa',
     // o login é a capa: tem as cores mais fortes da grade
     printDesktop: arquivo('ja-na-caixa-login-desktop.png'),
@@ -90,17 +89,23 @@ export const sistemas: Sistema[] = [
     ],
   },
   {
-    // TODO: tudo entre [colchetes] e os prints .svg são provisórios.
+    // TODO: os prints .svg são provisórios.
     // 3 prints do hero são do Audota: ele precisa existir aqui para o
-    // clique abrir o detalhe certo. Sem demoUrl por enquanto.
+    // clique abrir o detalhe certo.
     slug: 'audota',
     nome: 'Audota',
-    resumo: 'Adoção de cães: perfis, lista e cadastro de adoção.',
-    stack: ['[Tecnologia 1]', '[Tecnologia 2]', '[Tecnologia 3]'],
-    problema: '[Qual problema o Audota resolve.]',
-    oQueFaz: ['[Função 1]', '[Função 2]', '[Função 3]'],
-    meuPapel: '[O que você fez neste projeto.]',
-    codigoUrl: 'https://github.com/stfl-guilherme/[audota]',
+    resumo: 'Adoção responsável de cães na Quarta Colônia.',
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+    problema: 'Quem adota costuma saber pouco sobre o cão que leva para casa.',
+    oQueFaz: [
+      'Ficha de cada cão com saúde, comportamento e histórico.',
+      'Pedido de adoção com verificação de identidade simulada e termo.',
+      'Painéis para a instituição e para o fiscal de denúncias.',
+    ],
+    meuPapel: 'Projeto da disciplina FOIL IV: desenvolvi o protótipo.',
+    demoUrl: 'https://audota-foil.vercel.app',
+    demoNota: 'Protótipo com dados fictícios. Em Entrar, escolha um perfil de demonstração.',
+    codigoUrl: 'https://github.com/stfl-guilherme/Audota/tree/demo',
     printDesktop: arquivo('audota-perfil-desktop.svg'),
     rotuloCapa: 'Perfil do cão',
     printCelular: arquivo('audota-capa-celular.svg'),
@@ -137,20 +142,6 @@ export const sistemas: Sistema[] = [
       { rotulo: 'Sistemas', src: arquivo('gsl-lab-sistemas-celular.jpg'), formato: 'celular' },
       { rotulo: 'Edição de vídeo', src: arquivo('gsl-lab-edicao-celular.jpg'), formato: 'celular' },
     ],
-  },
-  {
-    slug: 'sistema-3',
-    nome: '[Sistema 3]',
-    resumo: '[Resumo do sistema em uma linha.]',
-    stack: ['[Tecnologia 1]', '[Tecnologia 2]', '[Tecnologia 3]'],
-    problema: '[Qual problema este sistema resolve.]',
-    oQueFaz: ['[Função 1]', '[Função 2]', '[Função 3]'],
-    meuPapel: '[O que você fez neste projeto.]',
-    demoUrl: 'https://[demo-sistema-3]',
-    codigoUrl: 'https://github.com/stfl-guilherme/[sistema-3]',
-    printDesktop: arquivo('sistema-3-desktop.svg'),
-    printCelular: arquivo('sistema-3-celular.svg'),
-    telasExtras: [{ rotulo: '[Outra tela]', src: arquivo('sistema-3-extra.svg') }],
   },
 ]
 

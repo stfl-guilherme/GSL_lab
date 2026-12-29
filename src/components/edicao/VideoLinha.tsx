@@ -63,7 +63,7 @@ export function VideoLinha({ video, indice, ativo, artigoRef }: VideoLinhaProps)
             <p className="mt-3 text-[16px] text-mute">visualizações</p>
           </div>
 
-          <p className="max-w-[480px] text-[18px] leading-[1.6]">{video.descricao}</p>
+          {video.descricao && <p className="max-w-[480px] text-[18px] leading-[1.6]">{video.descricao}</p>}
 
           {ficha && <p className="text-[14px] text-mute">{ficha}</p>}
         </div>
