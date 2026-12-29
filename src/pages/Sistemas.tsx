@@ -31,7 +31,7 @@ const esperarQuadros = (n: number) =>
     passo(n)
   })
 
-// Página /#/sistemas. Cabeçalho, Contato e Rodapé são os da home.
+// Página /sistemas. Cabeçalho, Contato e Rodapé são os da home.
 export function Sistemas() {
   // Trocar de rota não zera a rolagem (ver EdicaoVideo). useLayoutEffect
   // (e não useEffect): zera ANTES do 1º quadro do hero, que decide pela

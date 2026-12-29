@@ -1,17 +1,26 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { HashRouter } from 'react-router'
+import { BrowserRouter } from 'react-router'
 import './index.css'
 import App from './App'
 
+// Endereços antigos: o site já usou "#" nas rotas (/#/sistemas). Quem chega
+// por um link desses vai para /sistemas. Roda ANTES do React, para o router
+// já ler o endereço certo. O replace tira as barras a mais do começo: sem
+// isso, "#//site.com" viraria um endereço de outro site e daria erro.
+if (window.location.hash.startsWith('#/')) {
+  const rota = window.location.hash.slice(1).replace(/^[/\\]+/, '')
+  window.history.replaceState(null, '', `/${rota}`)
+}
+
 // Ponto de entrada: o React assume a <div id="root"> do index.html.
-// HashRouter: a rota fica depois do "#" (/#/edicao-de-video). O GitHub Pages
-// só serve arquivos que existem; com o "#", o servidor sempre entrega o
-// index.html e quem lê a rota é o React, então o F5 não dá 404.
+// BrowserRouter: a rota é o próprio caminho (/sistemas). Esse arquivo não
+// existe no servidor, então o vercel.json manda a Vercel entregar o
+// index.html em qualquer caminho, e quem lê a rota é o React.
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <HashRouter>
+    <BrowserRouter>
       <App />
-    </HashRouter>
+    </BrowserRouter>
   </StrictMode>,
 )

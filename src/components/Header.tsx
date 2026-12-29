@@ -11,8 +11,8 @@ const links = [
 ]
 
 // Continuam sendo <a> (Tab, Enter e leitor de tela tratam como link), mas o
-// clique é interceptado: preventDefault impede o navegador de trocar o "#"
-// da URL, o que o HashRouter leria como mudança de rota.
+// clique é interceptado: preventDefault impede o navegador de pôr
+// "#sobre" na URL e no histórico (o "voltar" pararia em cada seção visitada).
 function go(id: string) {
   return (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()

@@ -4,11 +4,11 @@ import { EdicaoVideo } from '@/pages/EdicaoVideo'
 import { Home } from '@/pages/Home'
 import { Sistemas } from '@/pages/Sistemas'
 
-// Cada <Route> liga um caminho (o que vem depois de "#" na URL) a uma página.
-//   /#/                 → Home
-//   /#/edicao-de-video  → Edição de vídeo
-//   /#/sistemas         → Sistemas
-//   /#/design           → Design
+// Cada <Route> liga um caminho a uma página.
+//   /                 → Home
+//   /edicao-de-video  → Edição de vídeo
+//   /sistemas         → Sistemas
+//   /design           → Design
 // Caminho desconhecido cai na Home ("*" = qualquer coisa).
 export default function App() {
   return (

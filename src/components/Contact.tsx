@@ -30,7 +30,7 @@ export function Contact({ variant = 'home' }: ContactProps) {
         <Reveal>
           <Eyebrow>Contato</Eyebrow>
           <h2 id="contato-titulo" className="text-display">
-            Tem uma ideia?
+            Quer saber mais?
             <br />
             <span className="text-brand">Vamos conversar.</span>
           </h2>

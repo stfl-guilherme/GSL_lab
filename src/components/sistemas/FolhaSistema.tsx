@@ -54,8 +54,8 @@ export function FolhaSistema({ aberto, onTrocar, onFechar, devolverFoco }: Folha
   const arrasto = useRef<{ y0: number; dy: number } | null>(null)
 
   // ---------- Histórico: o "voltar" do celular fecha a folha ----------
-  // Ao abrir, criamos uma entrada no histórico SEM mudar a URL (no
-  // HashRouter, mudar o "#" trocaria de rota). Voltar remove essa entrada
+  // Ao abrir, criamos uma entrada no histórico SEM mudar a URL
+  // (mudar a URL trocaria de rota). Voltar remove essa entrada
   // e dispara "popstate": é aí que a folha fecha.
   const aberta = aberto !== null
   const marcar = useEffectEvent(() => {

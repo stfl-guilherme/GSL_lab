@@ -4,9 +4,8 @@
 
 // ---------- Caminhos dos arquivos ----------
 // Os prints ficam em public/sistemas/. Tudo que está em public/ é servido
-// a partir da raiz do site, MAS no GitHub Pages o site mora numa subpasta
-// (ex.: /GSL_lab/). import.meta.env.BASE_URL é essa subpasta: o Vite troca
-// pelo valor certo no build ("/" no dev). Sempre termina com "/".
+// a partir da raiz do site. import.meta.env.BASE_URL é essa raiz ("/"): se um
+// dia o site morar numa subpasta, o Vite troca pelo valor certo no build.
 const arquivo = (nome: string) => `${import.meta.env.BASE_URL}sistemas/${nome}`
 
 // ---------- Tipos ----------
@@ -147,7 +146,7 @@ export const sistemas: Sistema[] = [
 
 // Acha um sistema pelo slug (undefined se não existir). O modal guarda o
 // SLUG do sistema aberto, não a posição no array: assim um link direto
-// (/#/sistemas/ja-na-caixa) só precisa ler o slug da URL.
+// (/sistemas/ja-na-caixa) só precisa ler o slug da URL.
 export const buscarSistema = (slug: string) => sistemas.find((s) => s.slug === slug)
 
 // ---------- Telas do celular (cartão da fileira e galeria da folha) ----------

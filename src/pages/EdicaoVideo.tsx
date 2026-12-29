@@ -9,7 +9,7 @@ import { Header } from '@/components/Header'
 import { SkipLink } from '@/components/SkipLink'
 import { useActiveVideo } from '@/hooks/useActiveVideo'
 
-// Página /#/edicao-de-video. Cabeçalho, Contato e Rodapé são os MESMOS
+// Página /edicao-de-video. Cabeçalho, Contato e Rodapé são os MESMOS
 // componentes da home; só o miolo (hero + linha do tempo dos vídeos) é próprio daqui.
 export function EdicaoVideo() {
   // Trocar de rota não zera a rolagem: quem vem do meio da home chegaria

@@ -28,8 +28,8 @@ export function About() {
             Jovem e Tecnologia.
           </p>
           <p className="mt-4 max-w-[580px] text-[17px] leading-[1.6] md:text-[20px]">
-            A GSL Lab é onde essas três frentes viram uma só: sites, artes e vídeos feitos pela
-            mesma pessoa, do código ao corte final.
+            A GSL Lab é o espaço onde reúno essas três frentes: sistemas, artes e vídeos, do
+            código ao corte final.
           </p>
 
           <dl className="mt-9 grid md:mt-13 md:grid-cols-3 md:gap-6">

@@ -7,7 +7,7 @@ import { scrollToSection } from '@/lib/scroll'
 // A página que usar precisa ter <main id="topo" tabIndex={-1}>.
 export function SkipLink() {
   function skipToContent(e: MouseEvent<HTMLAnchorElement>) {
-    e.preventDefault() // sem isso o "#topo" viraria rota no HashRouter
+    e.preventDefault() // sem isso o "#topo" iria para a URL e para o histórico
     scrollToSection('topo')
     document.getElementById('topo')?.focus({ preventScroll: true })
   }

@@ -5,9 +5,8 @@ export function prefersReducedMotion() {
 
 // Rola a página até a seção com esse id.
 //
-// Por que não usar href="#sobre"? Com o HashRouter, tudo depois do "#" na
-// URL é a ROTA. "#sobre" viraria a rota "/sobre", que não existe.
-// Então rolamos "na mão" com scrollIntoView.
+// Por que não deixar o href="#sobre" agir? Ele criaria uma entrada no
+// histórico a cada clique. Então rolamos "na mão" com scrollIntoView.
 export function scrollToSection(id: string) {
   // Quem pediu "reduzir animações" no sistema recebe um salto instantâneo.
   document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })

@@ -11,7 +11,7 @@ import { Header } from '@/components/Header'
 import { SkipLink } from '@/components/SkipLink'
 import { useNaTela } from '@/hooks/useNaTela'
 
-// Página /#/design. Mesmo modelo de Sistemas e EdicaoVideo: Cabeçalho,
+// Página /design. Mesmo modelo de Sistemas e EdicaoVideo: Cabeçalho,
 // Contato e Rodapé são os componentes da home; o miolo é daqui.
 // Referência: docs/referencia-design-pagina.md
 export function Design() {
