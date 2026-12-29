@@ -73,7 +73,7 @@ export const sistemas: Sistema[] = [
       'Mostra o mês em gráficos, com dicas geradas por regras fixas.',
     ],
     meuPapel:
-      'Projeto individual: defini o escopo e decidi a arquitetura. O código foi escrito com o Claude Code.',
+      'Trabalho individual de Engenharia de Software: defini o escopo e decidi a arquitetura, com o código escrito com apoio de IA.',
     // Sem demoUrl até a demo existir: sem ele, o botão não aparece.
     codigoUrl: 'https://github.com/stfl-guilherme/ja-na-caixa',
     printDesktop: arquivo('ja-na-caixa-painel.png'),
@@ -126,7 +126,7 @@ export const sistemas: Sistema[] = [
     oQueFaz: [
       'Pastas de vidro que abrem em leque com os trabalhos de cada área.',
       'Páginas próprias para Edição de vídeo e Sistemas, com animações que respeitam o "reduzir animações".',
-      'Navegação completa pelo teclado e por leitor de tela.',
+      'Navegação completa pelo teclado.',
     ],
     meuPapel: 'Projeto individual: do layout ao código, em React com TypeScript.',
     codigoUrl: 'https://github.com/stfl-guilherme/GSL_lab',
@@ -166,7 +166,7 @@ export function telasDaFolha(s: Sistema): TelaFolha[] {
 // ---------- Prints do hero ----------
 // Referência: docs/referencia-sistemas-hero-macbook.md (seções 1 e 2).
 // Posição em CSS pronto ('32%', '22px', 'calc(50% + 73px)'): no desktop
-// é % do hero; no celular, px (o hero do celular tem altura fixa).
+// é % do hero; no celular, contas com --u (ver printsHeroCelular).
 export interface PrintHero {
   sistema: string // slug do sistema que o clique abre
   // Índice da imagem em que o detalhe abre: tem que ser a MESMA do src.
@@ -199,12 +199,13 @@ export const printsHeroDesktop: PrintHero[] = [
 ]
 
 // Celular: telas de celular (9:19.5). b é o mesmo nos dois (o arco sempre sobe).
+// --u e --topo vêm do .iph-hero (index.css): a cena encolhe em telas baixas.
+// As posições partem do centro (50%) para acompanhar o iPhone.
 export const printsHeroCelular: PrintHero[] = [
   { sistema: 'ja-na-caixa', tela: 0, rotulo: 'painel', src: arquivo('ja-na-caixa-painel-celular.jpg'),
-    pos: { left: '22px', top: '96px', width: '100px' }, rot: -3, k: 1, s: 1.4, d: 0.8, b: 0.16, j: 0 },
-  // calc(50% + 73px) = 268px em 390px, e acompanha o centro em outras larguras
+    pos: { left: 'max(8px, 50% - 173 * var(--u))', top: 'var(--topo)', width: 'calc(100 * var(--u))' }, rot: -3, k: 1, s: 1.4, d: 0.8, b: 0.16, j: 0 },
   { sistema: 'audota', tela: 1, rotulo: 'ficha do cão', src: arquivo('audota-ficha-celular.webp'),
-    pos: { left: 'calc(50% + 73px)', top: '330px', width: '100px' }, rot: 2.5, k: 0, s: 1.6, d: 0.9, b: 0.16, j: 0 },
+    pos: { left: 'calc(50% + 73 * var(--u))', top: 'calc(var(--topo) + 234 * var(--u))', width: 'calc(100 * var(--u))' }, rot: 2.5, k: 0, s: 1.6, d: 0.9, b: 0.16, j: 0 },
 ]
 
 // O que aparece nas telas dos aparelhos (depois: vídeo em loop).

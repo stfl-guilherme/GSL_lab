@@ -7,7 +7,7 @@ No código, as pendências de conteúdo também estão marcadas com `TODO`.
 
 - [ ] **Vídeos** (`src/data/videos.ts`): descrição (`descricao`) e link (`instagramUrl`) dos 4. Enquanto faltam, nada aparece no lugar.
 - [ ] **4º vídeo:** título definitivo (hoje "Corte vertical") e capa em `src/assets/video-4.jpg`.
-- [ ] **Vídeos 1 e 2** têm o mesmo título ("Corte – Byte Papo").
+- [ ] **Vídeos 1 e 2:** nomes definitivos (hoje "Corte – Byte Papo #1" e "#2").
 - [ ] **Visualizações × capas:** confirmar qual número (16 mil, 9,9 mil, 7,9 mil, 5,2 mil) vai com qual vídeo.
 - [ ] **Prévias em MP4:** H.264, 720×1280, 6 a 10 s, sem áudio, até 1,5 MB. O `VideoPlayer.tsx` ainda precisa ganhar a prévia muda com botão de pausa.
 - [ ] **Carrossel final:** substituir `src/assets/design/carrossel-1` a `-4.webp` (3:4, mesmo nome). Se o texto da arte mudar, revisar os `alt` em `src/data/design.ts`.

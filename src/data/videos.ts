@@ -17,11 +17,12 @@ export type Video = {
   feito?: string // o que foi feito, ex.: "corte, legendas, trilha". Vazio = não aparece
 }
 
+// TODO: "#1" e "#2" são provisórios, até os nomes definitivos.
 // TODO: preencher descricao e instagramUrl de cada vídeo.
 // TODO: confirmar qual capa corresponde a qual número de visualizações.
 export const videos: Video[] = [
-  { id: 'v1', titulo: 'Corte – Byte Papo', visualizacoes: 16000, poster: video1 },
-  { id: 'v2', titulo: 'Corte – Byte Papo', visualizacoes: 9900, poster: video2 },
+  { id: 'v1', titulo: 'Corte – Byte Papo #1', visualizacoes: 16000, poster: video1 },
+  { id: 'v2', titulo: 'Corte – Byte Papo #2', visualizacoes: 9900, poster: video2 },
   { id: 'v3', titulo: 'Corte – Saber Sabor', visualizacoes: 7900, poster: video3 },
   // TODO: título provisório e falta a capa. Coloque src/assets/video-4.jpg, importe lá em cima
   // (import video4 from '@/assets/video-4.jpg') e adicione poster: video4.

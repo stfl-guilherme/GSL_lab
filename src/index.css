@@ -330,20 +330,31 @@
 
   /* ---------- Hero da página Sistemas — CELULAR (iPhone) ----------
      Referência: seção 2. Reaproveita .mac-titulo, .mac-print, .mac-cartao
-     e .mac-origem; aqui só o que muda. Sem pin.                        */
+     e .mac-origem; aqui só o que muda. Sem pin.
+
+     O título tem que caber ACIMA da barra de baixo ao abrir a página.
+     Para isso a cena encolhe junto com a altura da tela (100svh):
+       --topo  espaço acima da cena: 96px, até 24px em telas baixas
+       --u     "1px do desenho": 1px em telas de 812px ou mais; menos nas
+               baixas. Toda medida é N * --u, então a proporção não muda.
+     A conta do --u: o que sobra da tela, dividido pelos 492px que a cena
+     tem no desenho. Sobra = tela - 72 (cabeçalho) - 56 (título) - 16
+     (respiro) - 80 (barra: 64 + 16 da borda) - área segura - --topo.   */
   .iph-hero {
+    --topo: clamp(24px, 96px - (812px - 100svh) / 2, 96px);
+    --u: clamp(.6px, (100svh - 224px - env(safe-area-inset-bottom) - var(--topo)) / 492, 1px);
     position: relative;
-    height: 676px;
+    height: calc(var(--topo) + 492 * var(--u) + 88px);
     container-type: inline-size;
   }
-  .iph-titulo { top: 588px; } /* abaixo do iPhone */
+  .iph-titulo { top: calc(var(--topo) + 492 * var(--u)); } /* abaixo do iPhone */
   .iph-aparelho {
     position: absolute;
     z-index: 1;
-    left: calc(50% - 96.5px);
-    top: 160px;
-    width: 193px;
-    height: 400px;
+    left: calc(50% - 96.5 * var(--u));
+    top: calc(var(--topo) + 64 * var(--u));
+    width: calc(193 * var(--u));
+    height: calc(400 * var(--u));
     /* some no fim da rolagem, como o Mac */
     opacity: var(--mo, 1);
     filter: blur(calc((1 - var(--mo, 1)) * 6px));
@@ -351,22 +362,22 @@
   }
   .iph-tela {
     position: absolute;
-    left: 9px;
-    top: 9px;
-    width: 175px;
-    height: 382px;
+    left: calc(9 * var(--u));
+    top: calc(9 * var(--u));
+    width: calc(175 * var(--u));
+    height: calc(382 * var(--u));
     overflow: hidden;
-    border-radius: 26px;
+    border-radius: calc(26 * var(--u));
     background: var(--color-off);
     opacity: var(--so, 1);
   }
   .iph-ilha {
     position: absolute;
-    left: 70.5px;
-    top: 19px;
-    width: 52px;
-    height: 15px;
-    border-radius: 8px;
+    left: calc(70.5 * var(--u));
+    top: calc(19 * var(--u));
+    width: calc(52 * var(--u));
+    height: calc(15 * var(--u));
+    border-radius: calc(8 * var(--u));
     background: #0e0e10;
   }
   .iph-print { aspect-ratio: 9 / 19.5; }
