@@ -1,10 +1,11 @@
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { motion } from 'motion/react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, MonitorPlay, X } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
-import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref } from 'react'
 import { buscarSistema, sistemas, type Sistema, type Tela } from '@/data/sistemas'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { cn } from '@/lib/utils'
+import { DemoSistema } from './DemoSistema'
 import { ABRIR, CURVA, morphIds } from './morph'
 import { NomeSistema } from './NomeSistema'
 
@@ -50,8 +51,20 @@ export function ModalSistema({ atual, origem, telaInicial = 0, reduzido, onTroca
   // antiga deixa de valer e volta para a 1ª mídia, sem precisar de efeito.
   const [escolha, setEscolha] = useState({ slug: atual, i: telaInicial })
 
+  // Demo aberta por cima dos detalhes (só desktop).
+  const [verDemo, setVerDemo] = useState(false)
+  const botaoDemo = useRef<HTMLButtonElement>(null)
+  // Saiu da demo: o foco volta para o "Ver demo". Num efeito porque, no
+  // clique, o botão ainda está inert e não aceitaria o foco.
+  const estavaNaDemo = useRef(false)
+  useEffect(() => {
+    if (!verDemo && estavaNaDemo.current) botaoDemo.current?.focus()
+    estavaNaDemo.current = verDemo
+  }, [verDemo])
+
   const sistema = buscarSistema(atual)
   if (!sistema) return null
+  const { demoUrl } = sistema
 
   const n = sistemas.length
   const pos = sistemas.indexOf(sistema)
@@ -92,7 +105,7 @@ export function ModalSistema({ atual, origem, telaInicial = 0, reduzido, onTroca
         }
 
   function aoTeclar(e: KeyboardEvent) {
-    if (!desktop || n < 2) return
+    if (!desktop || verDemo || n < 2) return // na demo, as setas não trocam de sistema
     if (e.key === 'ArrowLeft') onTrocar(vizinho(-1))
     if (e.key === 'ArrowRight') onTrocar(vizinho(1))
   }
@@ -112,11 +125,17 @@ export function ModalSistema({ atual, origem, telaInicial = 0, reduzido, onTroca
 
   const acoes = (
     <>
-      {sistema.demoUrl && (
-        <BotaoLink href={sistema.demoUrl} principal>
-          Abrir demo
-        </BotaoLink>
-      )}
+      {demoUrl &&
+        (desktop ? (
+          <button ref={botaoDemo} type="button" onClick={() => setVerDemo(true)} className={botaoClass(true)}>
+            <MonitorPlay className="size-4" aria-hidden="true" />
+            Ver demo
+          </button>
+        ) : (
+          <BotaoLink href={demoUrl} principal>
+            Ver demo
+          </BotaoLink>
+        ))}
       <BotaoLink href={sistema.codigoUrl}>Ver código</BotaoLink>
     </>
   )
@@ -191,6 +210,12 @@ export function ModalSistema({ atual, origem, telaInicial = 0, reduzido, onTroca
             <DialogPrimitive.Content
               asChild
               onKeyDown={aoTeclar}
+              // na demo, o Esc volta aos detalhes; nos detalhes, fecha o modal
+              onEscapeKeyDown={(e) => {
+                if (!verDemo) return
+                e.preventDefault()
+                setVerDemo(false)
+              }}
               // ao abrir, o foco vai para o X (no celular o X é o 1º botão)
               onOpenAutoFocus={(e) => {
                 e.preventDefault()
@@ -208,7 +233,7 @@ export function ModalSistema({ atual, origem, telaInicial = 0, reduzido, onTroca
                 className={cn(
                   'relative outline-none',
                   desktop
-                    ? 'max-h-[90vh] w-[min(1320px,94vw)] overflow-auto overscroll-contain border border-white/70 bg-white/86 shadow-[0_24px_60px_rgb(43_43_46/.08)] backdrop-blur-[24px]'
+                    ? 'flex max-h-[90vh] w-[min(1320px,94vw)] flex-col overflow-hidden border border-white/70 bg-white/86 shadow-[0_24px_60px_rgb(43_43_46/.08)] backdrop-blur-[24px]'
                     : 'flex h-dvh w-full flex-col bg-white', // h-dvh: a altura da tela visível (sem a barra do navegador)
                 )}
                 style={{ borderRadius: desktop ? 24 : 0 }}
@@ -225,7 +250,11 @@ export function ModalSistema({ atual, origem, telaInicial = 0, reduzido, onTroca
                   </DialogPrimitive.Close>
                 )}
 
-                <div className={cn(!desktop && 'min-h-0 flex-1 overflow-auto overscroll-contain')}>
+                {/* inert: com a demo por cima, os detalhes saem do Tab e do leitor de tela */}
+                <div
+                  inert={verDemo}
+                  className={cn('min-h-0 overflow-auto overscroll-contain', !desktop && 'flex-1')}
+                >
                   {desktop && cabecalho}
 
                   <div
@@ -376,6 +405,12 @@ export function ModalSistema({ atual, origem, telaInicial = 0, reduzido, onTroca
                   </div>
                 </div>
 
+                <AnimatePresence>
+                  {desktop && verDemo && demoUrl && (
+                    <DemoSistema key="demo" sistema={{ ...sistema, demoUrl }} onVoltar={() => setVerDemo(false)} />
+                  )}
+                </AnimatePresence>
+
                 {/* rodapé fixo do celular: os botões sempre à mão */}
                 {!desktop && (
                   <motion.div
@@ -433,16 +468,19 @@ function BotaoIcone({ ref, label, className, children, ...resto }: BotaoIconePro
   )
 }
 
+const botaoClass = (principal?: boolean) =>
+  cn(
+    'inline-flex min-h-12 cursor-pointer items-center justify-center gap-1.5 rounded-full border-[1.5px] px-5 text-[15px] font-extrabold',
+    principal ? 'border-brand bg-brand text-white' : 'border-ink bg-white text-ink',
+  )
+
 export function BotaoLink({ href, principal, children }: { href: string; principal?: boolean; children: ReactNode }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={cn(
-        'inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full border-[1.5px] px-5 text-[15px] font-extrabold',
-        principal ? 'border-brand bg-brand text-white' : 'border-ink bg-white text-ink',
-      )}
+      className={botaoClass(principal)}
     >
       {children}
       <ArrowUpRight className="size-4" aria-hidden="true" />

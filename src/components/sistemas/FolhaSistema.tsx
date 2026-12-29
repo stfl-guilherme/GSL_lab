@@ -291,7 +291,7 @@ export function FolhaSistema({ aberto, onTrocar, onFechar, devolverFoco }: Folha
           <div className="flex shrink-0 gap-2.5 border-t border-line px-5 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] *:flex-1">
             {sistema.demoUrl && (
               <BotaoLink href={sistema.demoUrl} principal>
-                Abrir demo
+                Ver demo
               </BotaoLink>
             )}
             <BotaoLink href={sistema.codigoUrl}>Ver código</BotaoLink>
