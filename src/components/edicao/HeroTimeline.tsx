@@ -69,7 +69,9 @@ export function HeroTimeline() {
     <section
       id="edicao-hero"
       aria-labelledby="edicao-titulo"
-      className="wrap flex min-h-[700px] flex-col justify-center md:min-h-[900px]"
+      // max-[88rem]:px-28: mesma margem dos vídeos (WRAP_VIDEOS, em BarraClipes),
+      // para o botão flutuante de voltar não cobrir o título em telas médias
+      className="wrap flex min-h-[700px] flex-col justify-center md:min-h-[900px] md:max-[88rem]:px-28"
     >
       <p className="tl-eyebrow mb-5 text-[12px] font-medium tracking-[.24em] text-brand uppercase">{EYEBROW}</p>
 
