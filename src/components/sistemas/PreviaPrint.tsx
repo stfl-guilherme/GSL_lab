@@ -17,7 +17,7 @@ interface PreviaPrintProps {
   print: PrintHero | null // null = fechada
   celular: boolean // print de celular inteiro + o "voltar" do celular fecha
   onFechar: () => void
-  onIrAoProjeto: (slug: string) => void // chamado JÁ com a prévia fechada
+  onIrAoProjeto: (print: PrintHero) => void // chamado JÁ com a prévia fechada
   devolverFoco: () => void // volta para o print clicado
 }
 
@@ -78,7 +78,7 @@ export function PreviaPrint({ print, celular, onFechar, onIrAoProjeto, devolverF
     // restaura a posição de rolagem salva naquela entrada, e isso
     // brigaria com a rolagem até o cartão se as duas corressem juntas.
     await fechar()
-    onIrAoProjeto(exibido.sistema)
+    onIrAoProjeto(exibido)
   }
 
   if (!exibido || !sistema) return null

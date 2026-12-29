@@ -50,10 +50,15 @@ export function Sistemas() {
   // fechar. Não aparece na tela, então não precisa ser estado.
   const voltarPara = useRef<HTMLElement | null>(null)
 
+  // Imagem em que o próximo detalhe abre. 0 = a capa (clique no cartão);
+  // "Ir ao projeto" troca para a imagem do print clicado.
+  const telaPedida = useRef(0)
+
   // A função que o cartão usa para abrir o detalhe (a única).
   function abrir(slug: string, el: HTMLElement) {
     voltarPara.current = el
-    setAberto({ atual: slug, origem: slug, tela: 0 })
+    setAberto({ atual: slug, origem: slug, tela: telaPedida.current })
+    telaPedida.current = 0
   }
 
   // Prévia do print do hero: outro estado, porque é outra janela.
@@ -68,10 +73,12 @@ export function Sistemas() {
   // "Ir ao projeto": a prévia já fechou. Rola até o cartão e, quando a
   // rolagem acaba, clica nele: o mesmo caminho de quem clica no cartão
   // (o cartão endireita e chama abrir()), sem repetir lógica aqui.
-  async function irAoProjeto(slug: string) {
+  async function irAoProjeto(print: PrintHero) {
     await esperarQuadros(2)
-    const cartao = await rolarAteCartao(slug)
-    cartao?.click()
+    const cartao = await rolarAteCartao(print.sistema)
+    if (!cartao) return
+    telaPedida.current = print.tela
+    cartao.click()
   }
 
   return (
@@ -122,7 +129,7 @@ export function Sistemas() {
         print={previa}
         celular={!desktop}
         onFechar={() => setPrevia(null)}
-        onIrAoProjeto={(slug) => void irAoProjeto(slug)}
+        onIrAoProjeto={(print) => void irAoProjeto(print)}
         devolverFoco={() => printClicado.current?.focus()}
       />
 

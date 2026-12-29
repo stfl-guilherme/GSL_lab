@@ -19,14 +19,14 @@ interface ModalSistemaProps {
 }
 
 // Uma mídia do modal (miniatura + imagem grande).
-type Midia = Required<Tela>
+type Midia = Required<Omit<Tela, 'inteira'>>
 
 // 1ª mídia = a capa do cartão daquela tela: o print desktop no desktop,
 // o de celular no celular. Depois, as extras (no celular, as de celular).
 function listarMidias(s: Sistema, desktop: boolean): Midia[] {
   const capa: Midia = desktop
     ? { rotulo: s.rotuloCapa ?? 'Tela inicial', src: s.printDesktop, formato: 'desktop' }
-    : { rotulo: s.rotuloCapa ?? 'Celular', src: s.printCelular, formato: 'celular' }
+    : { rotulo: s.rotuloCapa ?? 'Tela inicial', src: s.printCelular, formato: 'celular' }
   const lista = desktop ? s.telasExtras : (s.telasCelular ?? s.telasExtras)
   const extras = (lista ?? []).map((t) => ({ formato: 'desktop' as const, ...t }))
   return [capa, ...extras]

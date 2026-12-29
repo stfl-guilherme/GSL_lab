@@ -1,6 +1,6 @@
 import { Plus } from 'lucide-react'
 import { useRef, useState } from 'react'
-import { capaFileira, sistemas } from '@/data/sistemas'
+import { sistemas } from '@/data/sistemas'
 import { NomeSistema } from './NomeSistema'
 import { Pontos } from './Pontos'
 
@@ -66,7 +66,7 @@ export function ProjetosFileira({ id, reduzido, onAbrir }: ProjetosFileiraProps)
               className="relative block aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-[24px] border border-line bg-white text-left focus-visible:outline-3 focus-visible:outline-offset-4"
             >
               {/* nítida: sem blur e sem escala (diferente da grade do desktop) */}
-              <img src={capaFileira(s)} alt="" className="absolute inset-0 size-full object-cover object-top" />
+              <img src={s.printCelular} alt="" className="absolute inset-0 size-full object-cover object-top" />
 
               <span
                 aria-hidden="true"

@@ -64,7 +64,16 @@ export const folders: Folder[] = [
         detail: 'Controle financeiro · React + Django',
         // o mesmo print da capa na página Sistemas (src/data/sistemas.ts)
         image: buscarSistema('ja-na-caixa')?.printDesktop ?? '',
-        alt: 'Tela de login do JáNaCaixa',
+        alt: 'Painel do mês no JáNaCaixa: receitas, despesas, saldo e orçamentos',
+        deitada: true,
+      },
+      {
+        id: 'audota',
+        kind: 'image',
+        name: 'Audota',
+        detail: 'Adoção de cães · React + TypeScript',
+        image: buscarSistema('audota')?.printDesktop ?? '',
+        alt: 'Página inicial do Audota: “Conheça antes de adotar. Adote com segurança.”',
         deitada: true,
       },
       {
