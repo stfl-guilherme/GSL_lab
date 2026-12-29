@@ -5,15 +5,17 @@ No código, as pendências de conteúdo também estão marcadas com `TODO`.
 
 ## 1. Conteúdo (você precisa me passar)
 
-- [ ] **Capa do 4º vídeo:** salvar como `src/assets/video-4.jpg` e ligar em `src/data/portfolio.ts`. Hoje aparece uma capa escura provisória.
-- [ ] **Nome do 4º vídeo:** está como `[Nome do vídeo 4]` em `src/data/portfolio.ts`.
-- [ ] **Links dos vídeos:** preencher `url` de cada vídeo em `src/data/portfolio.ts`. Com link, o play do visualizador abre o vídeo em nova aba.
+- [ ] **Vídeos** (`src/data/videos.ts`): descrição (`descricao`) e link (`instagramUrl`) dos 4. Enquanto faltam, nada aparece no lugar.
+- [ ] **4º vídeo:** título definitivo (hoje "Corte vertical") e capa em `src/assets/video-4.jpg`.
+- [ ] **Vídeos 1 e 2** têm o mesmo título ("Corte – Byte Papo").
 - [ ] **Visualizações × capas:** confirmar qual número (16 mil, 9,9 mil, 7,9 mil, 5,2 mil) vai com qual vídeo.
-- [x] **Contatos reais:** LinkedIn, Gmail, WhatsApp e Instagram preenchidos em `src/config/contact.ts`.
-- [x] **Foto do Sobre:** `src/assets/foto-guilherme.jpg`, usada em `src/components/AboutPhoto.tsx`.
-- [x] **Print do site:** o "Este portfólio" da pasta Sistemas usa o print real (`public/sistemas/gsl-lab-inicio.png`). O `SiteMockup.tsx` e o tipo `site` ficaram sem uso e podem ser apagados.
-
-- [ ] **Sistema 3:** textos (`[...]`), links e prints em `src/data/sistemas.ts` (hoje são `.svg` provisórios). O 2º sistema é o próprio GSL Lab: revisar os textos dele. O JáNaCaixa ainda tem `[Função 2]`, `[Função 3]`, a revisão do "problema" e o link da demo.
+- [ ] **Prévias em MP4:** H.264, 720×1280, 6 a 10 s, sem áudio, até 1,5 MB. O `VideoPlayer.tsx` ainda precisa ganhar a prévia muda com botão de pausa.
+- [ ] **Carrossel final:** substituir `src/assets/design/carrossel-1` a `-4.webp` (3:4, mesmo nome). Se o texto da arte mudar, revisar os `alt` em `src/data/design.ts`.
+- [ ] **Nome do canal:** "Saber Sabor" (`videos.ts`, `portfolio.ts`) ou "Saber e Sabor" (`design.ts`)?
+- [ ] **Licença da Garet** para web e autorização para mostrar artes e pessoas dos vídeos.
+- [ ] **Demo do JáNaCaixa:** quando existir, preencher `demoUrl` em `src/data/sistemas.ts`. Ela abre num iframe, onde cookies de outro site costumam ser bloqueados: faça com dados locais.
+- [x] **Sistemas:** textos e prints reais do JáNaCaixa, do Audota e do GSL Lab.
+- [x] **Contatos reais** em `src/config/contact.ts` e **foto do Sobre**.
 
 ## 2. Revisão de responsividade
 
@@ -53,22 +55,19 @@ Quando o sistema está com "reduzir animações" ligado, o site deve aparecer pr
 - [ ] Rolagem suave dos links do topo: conferir que vira rolagem instantânea.
 - [ ] **Modal da página Sistemas:** com a opção ligada, conferir que o modal só aparece/some com fade (sem crescer do cartão) e que os cartões não inclinam nem ficam borrados. (Testado só com a opção desligada.)
 
-## 5. Deploy (GitHub Pages + GitHub Actions)
+## 5. Publicação (Vercel)
 
-- [ ] **Decidir sobre o repositório:** `stfl-guilherme/GSL_lab` está **privado**. No plano gratuito, o GitHub Pages só funciona com repositório público. Opções: deixar público, ou usar outro serviço.
-- [ ] Confirmar o nome do repositório (define o `base` do Vite; hoje seria `/GSL_lab/`).
-- [ ] Configurar `base` no `vite.config.ts` e conferir que fontes e imagens carregam nesse caminho.
-- [ ] **Caminhos das fontes:** `src/index.css` usa `url("/fonts/...")`, que quebra quando o site mora numa subpasta (`/GSL_lab/`). Trocar por um caminho que respeite o `base`. (Os prints de `public/sistemas/` já usam `import.meta.env.BASE_URL` em `src/data/sistemas.ts`.)
-- [ ] Criar o workflow `.github/workflows/deploy.yml`.
-- [ ] No GitHub: Settings → Pages → Source: GitHub Actions.
-- [ ] Abrir o site publicado e repetir o teste rápido no celular.
+- [x] Cada push na `main` publica em https://gsl-lab.vercel.app; push em outra branch gera uma prévia.
+- [x] Rotas sem `#`: o `vercel.json` entrega o `index.html` em qualquer caminho. Endereços antigos (`/#/sistemas`) são redirecionados no `src/main.tsx`.
+- [x] Tags de compartilhamento no `index.html`. Se o domínio mudar, trocar `og:url` e `og:image`.
+- [ ] Conferir a prévia do link no WhatsApp e no LinkedIn depois de publicar.
 
 ## 6. Página Sistemas
 
-- [ ] **Pasta Sistemas na home (decidido, feito em parte):** o JáNaCaixa já entrou na pasta (25/11), como imagem que abre no visualizador, ao lado do "Este portfólio". Falta o resto da decisão: os arquivos do leque passam a vir de `src/data/sistemas.ts`, um por sistema (até 4), com o `printDesktop` de capa. Clicar num arquivo leva para `/#/sistemas` em vez de abrir o visualizador; quando o link direto existir, vai para `/#/sistemas/<slug>` com o modal aberto. O "Este portfólio" e o `SiteMockup.tsx` saem. Motivo: hoje a pasta mostra 1 item que não está na página Sistemas, e cada sistema ficaria cadastrado em dois lugares.
-- [ ] **Link direto do modal** (`/#/sistemas/ja-na-caixa`): o estado já é guardado pelo slug em `ProjetosGrade.tsx`; falta a rota ler o slug e abrir o modal.
+- [ ] **Pasta Sistemas na home:** já mostra os 3 sistemas, mas a lista é escrita à mão em `src/data/portfolio.ts`. Falta decidir se o clique leva à página Sistemas em vez do visualizador.
+- [ ] **Link direto do modal** (`/sistemas/ja-na-caixa`): o estado já é guardado pelo slug em `ProjetosGrade.tsx`; falta a rota ler o slug e abrir o modal.
 - [ ] **Selo "Vídeo · em loop, sem som":** a referência diz que ele "some quando houver vídeo". Como isso pareceu invertido, hoje ele aparece SÓ quando o sistema tem `video`. Confirmar.
-- [ ] **Tamanho do JavaScript:** com o `motion`, o arquivo principal passou de 365 kB para 523 kB (173 kB comprimido) e o Vite avisa no build. Dá para carregar a página Sistemas só quando alguém entra nela (`React.lazy`) ou usar o `LazyMotion` do motion.
+- [ ] **Tamanho do JavaScript:** com o `motion`, o arquivo principal tem cerca de 570 kB (185 kB comprimido) e o Vite avisa no build. Dá para carregar a página Sistemas só quando alguém entra nela (`React.lazy`) ou usar o `LazyMotion` do motion.
 
 ## Fora do escopo agora
 

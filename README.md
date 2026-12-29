@@ -1,6 +1,6 @@
 # GSL Lab — site-portfólio
 
-One-page em **Vite + React + TypeScript + Tailwind CSS v4 + shadcn/ui**.
+Portfólio pessoal em **Vite + React + TypeScript + Tailwind CSS v4 + shadcn/ui**.
 
 ## Rodar
 
@@ -17,7 +17,7 @@ npm run build    # gera a versão final em dist/
 ```
 src/
 ├── main.tsx              liga o React na <div id="root"> do index.html
-├── App.tsx               a página: só a lista de seções, em ordem
+├── App.tsx               as rotas: qual endereço abre qual página (pages/)
 ├── index.css             Tailwind + cores da marca + fontes + animações
 ├── data/portfolio.ts     conteúdo das pastas (sistemas, artes, vídeos)
 ├── config/contact.ts     links de contato
@@ -56,9 +56,12 @@ docs/design/              arquivos do design (fonte da verdade)
 
 ## Pendências (procure por `TODO` no código)
 
-- **video-4.jpg:** falta a capa do 4º vídeo (`src/assets/`); até lá aparece uma capa provisória.
-- **Links dos vídeos:** preencha `url` em cada vídeo (`data/portfolio.ts`). Com link, o play do visualizador abre o vídeo.
-- **Visualizações × capas:** confirme qual número vai com qual vídeo.
-- **Deploy:** GitHub Pages com GitHub Actions (ainda não configurado).
+- **Vídeos:** faltam descrições, links do Instagram, a capa do 4º e as prévias em MP4 (`data/videos.ts`).
+- **Design:** faltam as artes finais do carrossel.
+- **Demo do JáNaCaixa:** quando existir, preencher `demoUrl` (`data/sistemas.ts`).
+
+## Publicação
+
+A Vercel publica sozinha: push na `main` vai para https://gsl-lab.vercel.app e push em outra branch gera uma prévia. O `vercel.json` entrega o `index.html` em qualquer endereço, para o F5 funcionar em `/sistemas`, por exemplo.
 
 Lista completa, com as revisões de responsividade, acessibilidade e reduced-motion: [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md).

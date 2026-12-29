@@ -130,16 +130,16 @@ export const sistemas: Sistema[] = [
     ],
     meuPapel: 'Projeto individual: do layout ao código, em React com TypeScript.',
     codigoUrl: 'https://github.com/stfl-guilherme/GSL_lab',
-    printDesktop: arquivo('gsl-lab-inicio.png'),
-    printCelular: arquivo('gsl-lab-inicio-celular.jpg'),
+    printDesktop: arquivo('gsl-lab-inicio-desktop.webp'),
+    printCelular: arquivo('gsl-lab-inicio-celular.webp'),
     rotuloCapa: 'Início',
     telasExtras: [
-      { rotulo: 'Sistemas', src: arquivo('gsl-lab-sistemas.png') },
-      { rotulo: 'Edição de vídeo', src: arquivo('gsl-lab-edicao.png') },
+      { rotulo: 'Sistemas', src: arquivo('gsl-lab-sistemas-desktop.webp') },
+      { rotulo: 'Edição de vídeo', src: arquivo('gsl-lab-edicao-desktop.webp') },
     ],
     telasCelular: [
-      { rotulo: 'Sistemas', src: arquivo('gsl-lab-sistemas-celular.jpg'), formato: 'celular' },
-      { rotulo: 'Edição de vídeo', src: arquivo('gsl-lab-edicao-celular.jpg'), formato: 'celular' },
+      { rotulo: 'Sistemas', src: arquivo('gsl-lab-sistemas-celular.webp'), formato: 'celular' },
+      { rotulo: 'Edição de vídeo', src: arquivo('gsl-lab-edicao-celular.webp'), formato: 'celular' },
     ],
   },
 ]
